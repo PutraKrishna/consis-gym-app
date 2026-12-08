@@ -16,6 +16,7 @@ import '../state/session_controller.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_state.dart';
 import '../widgets/gradient_card.dart';
+import '../widgets/consistency_heatmap.dart';
 import '../widgets/pr_badge.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/section_header.dart';
@@ -165,6 +166,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.section),
+              if (data.hasSessions) ...<Widget>[
+                SectionHeader(
+                  title: 'Konsistensi',
+                ),
+                GradientCard(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: ConsistencyHeatmap(data: data.consistency),
+                ),
+                const SizedBox(height: AppSpacing.section),
+              ],
               if (data.latestPr != null) ...<Widget>[
                 SectionHeader(
                   title: 'PR terbaru',
