@@ -57,6 +57,10 @@ abstract final class Formatters {
     return dateShort(date);
   }
 
+  /// `Sep` — short month label for the heatmap header.
+  static String monthShort(DateTime date) =>
+      DateFormat('MMM', 'id_ID').format(date);
+
   /// `01:30`
   static String clock(int totalSeconds) {
     final int minutes = totalSeconds ~/ 60;

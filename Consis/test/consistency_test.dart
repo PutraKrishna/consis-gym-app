@@ -102,6 +102,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('2 hari · 15 set'), findsOneWidget);
+    expect(find.text('Sep'), findsOneWidget);
+    expect(find.text('Okt'), findsOneWidget);
+    expect(find.text('Sen'), findsOneWidget);
     expect(find.text('Sedikit'), findsOneWidget);
     expect(find.text('Banyak'), findsOneWidget);
     expect(tester.takeException(), isNull);
