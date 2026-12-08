@@ -53,6 +53,9 @@ void main() {
 
     expect(find.text('Catat Sesi'), findsOneWidget);
     expect(find.text('Bench Press · Dada'), findsOneWidget);
+    // Catatan langsung terlihat tanpa harus menekan "Tambah catatan".
+    expect(find.text('Catatan'), findsOneWidget);
+    expect(find.textContaining('Opsional'), findsOneWidget);
 
     final Finder fields = find.byType(TextField);
     await tester.enterText(fields.at(0), '100');
