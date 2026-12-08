@@ -37,10 +37,15 @@ class ExerciseHistory {
 }
 
 class SessionSaveResult {
-  const SessionSaveResult({required this.prImproved, required this.bestOneRepMax});
+  const SessionSaveResult({
+    required this.prImproved,
+    required this.bestOneRepMax,
+    required this.exerciseId,
+  });
 
   final bool prImproved;
   final double? bestOneRepMax;
+  final int exerciseId;
 }
 
 class SessionController extends ChangeNotifier {
@@ -107,7 +112,11 @@ class SessionController extends ChangeNotifier {
       await reload();
     }
 
-    return SessionSaveResult(prImproved: improved, bestOneRepMax: after);
+    return SessionSaveResult(
+      prImproved: improved,
+      bestOneRepMax: after,
+      exerciseId: session.exerciseId,
+    );
   }
 
   Future<bool> delete(int sessionId) async {
@@ -120,6 +129,11 @@ class SessionController extends ChangeNotifier {
       return false;
     }
   }
+
+  /// Public view of the record to beat, used by the session form while the
+  /// user types. Excludes the session being edited.
+  Future<double?> bestExcluding(int exerciseId, int? excludeSessionId) =>
+      _bestFor(exerciseId, excludeSessionId: excludeSessionId);
 
   /// Highest 1RM already recorded, optionally excluding the session being
   /// edited so its own sets are not compared against themselves.

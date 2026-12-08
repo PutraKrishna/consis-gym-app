@@ -11,6 +11,7 @@ import '../core/formatters.dart';
 import '../models/exercise.dart';
 import '../state/exercise_controller.dart';
 import '../state/home_controller.dart';
+import '../state/session_controller.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_state.dart';
 import '../widgets/gradient_card.dart';
@@ -55,9 +56,30 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       return;
     }
-    await AppRouter.push<void>(context, const SessionFormScreen());
+    final SessionSaveResult? result = await AppRouter.push<SessionSaveResult>(
+      context,
+      const SessionFormScreen(),
+    );
     if (!mounted) return;
-    await context.read<HomeController>().load();
+    if (result != null) {
+      final String name =
+          exercises.summaryFor(result.exerciseId)?.exercise.name ?? 'Latihan';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: result.prImproved
+              ? AppDurations.snackbarPr
+              : AppDurations.snackbar,
+          content: Text(
+            result.prImproved
+                ? 'PR baru: $name ${Formatters.weight(result.bestOneRepMax ?? 0)}'
+                : 'Sesi disimpan',
+          ),
+        ),
+      );
+      await exercises.load();
+      if (!mounted) return;
+      await context.read<HomeController>().load();
+    }
   }
 
   Future<void> _openHistory(Exercise exercise) async {
