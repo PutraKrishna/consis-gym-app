@@ -10,6 +10,7 @@ import 'package:consis/screens/session_form_screen.dart';
 import 'package:consis/services/session_repository.dart';
 import 'package:consis/state/exercise_controller.dart';
 import 'package:consis/state/home_controller.dart';
+import 'package:consis/state/profile_controller.dart';
 import 'package:consis/state/rest_timer_controller.dart';
 import 'package:consis/state/session_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -99,6 +100,9 @@ Widget wrapApp({
         ChangeNotifierProvider<HomeController>.value(value: home),
         ChangeNotifierProvider<SessionController>.value(value: sessions),
         ChangeNotifierProvider<RestTimerController>.value(value: timer),
+        ChangeNotifierProvider<ProfileController>.value(
+          value: ProfileController(store: MemoryProfileStore()),
+        ),
       ],
       child: child,
     ),

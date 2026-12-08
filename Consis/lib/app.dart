@@ -9,6 +9,7 @@ import 'core/app_theme.dart';
 import 'screens/app_shell.dart';
 import 'state/exercise_controller.dart';
 import 'state/home_controller.dart';
+import 'state/profile_controller.dart';
 import 'state/rest_timer_controller.dart';
 import 'state/session_controller.dart';
 
@@ -34,6 +35,9 @@ class ConsisApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<RestTimerController>(
           create: (_) => RestTimerController(),
+        ),
+        ChangeNotifierProvider<ProfileController>(
+          create: (_) => ProfileController(),
         ),
       ],
       child: MaterialApp(

@@ -30,6 +30,9 @@ const int kMaxSessionNoteLength = 200;
 /// Maximum exercise name length.
 const int kMaxExerciseNameLength = 60;
 
+/// Maximum display name length on the profile.
+const int kMaxProfileNameLength = 40;
+
 /// Demo exercises the empty state can insert on demand. Never auto-seeded.
 const List<({String name, String muscleGroup})> kExampleExercises =
     <({String name, String muscleGroup})>[

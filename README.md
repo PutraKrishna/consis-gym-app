@@ -8,8 +8,8 @@ ditandai otomatis, dan perkembangan kekuatan tampil sebagai grafik. Semua data
 disimpan lokal dengan `sqflite` — tanpa backend, tanpa login, dan tetap jalan
 tanpa internet.
 
-Aplikasi dibangun untuk UAS Mobile dengan 6 layar, data persisten, CRUD lengkap,
-grafik 1RM, PR, dan bonus timer istirahat.
+Aplikasi dibangun untuk UAS Mobile dengan 7 layar, data persisten, CRUD lengkap,
+grafik 1RM, PR, profil, dan bonus timer istirahat.
 
 ## Fitur
 
@@ -27,6 +27,9 @@ grafik 1RM, PR, dan bonus timer istirahat.
   bunyi + getar saat selesai; tetap akurat setelah app di-background. Ketuk
   angka waktu di ring untuk membuat preset custom (menit + detik) yang
   tersimpan; pill custom yang aktif menampilkan ikon close untuk menghapusnya.
+- **Profil** — avatar di Beranda membuka layar profil; ganti nama tampilan dan
+  foto dari galeri (disalin ke dokumen app), hapus foto, nama langsung dipakai
+  di sapaan "Halo, <nama>".
 - Tema monokrom gelap (default) dan terang, aksen putih, merah hanya untuk
   error/hapus. Semua state kosong/loading/error tersedia.
 
@@ -45,6 +48,7 @@ Ambil dari HP saat demo; lihat [DEMO.md](DEMO.md) untuk alur presentasi.
 | Format | `intl` locale `id_ID` |
 | Font | Plus Jakarta Sans (dibundel, 400–800) |
 | Timer | `audioplayers` + `vibration` (aset bunyi dibundel), `shared_preferences` untuk preset custom |
+| Profil | `image_picker` (galeri) + `path_provider`, metadata di `shared_preferences` |
 | Test | `flutter_test`, `sqflite_common_ffi` untuk test DB |
 
 ## Menjalankan
@@ -82,8 +86,8 @@ Cakupan test:
 - Data: mapping model, skema + FK cascade + CHECK + persist + transaksi,
   repository CRUD/duplikat.
 - Widget: Beranda kosong/loading/error, validasi form gerakan, form sesi
-  (1RM inline + PR), riwayat + grafik + tabel data, timer, serta seluruh layar
-  pada text scale 1.3 dan tema terang.
+  (1RM inline + PR), riwayat + grafik + tabel data, timer, profil, serta
+  seluruh layar pada text scale 1.3 dan tema terang.
 
 ## Arsitektur
 
@@ -106,12 +110,12 @@ Struktur utama:
 ```
 Consis/lib/
 ├─ core/        app_colors, dimens, app_theme, async_state, formatters, router
-├─ models/      exercise, workout_session, set_entry
+├─ models/      exercise, workout_session, set_entry, user_profile
 ├─ logic/       one_rep_max, personal_record, stats, validators
-├─ services/    database_helper, repositories
-├─ state/       exercise/session/home/rest_timer controllers
+├─ services/    database_helper, repositories, profile/timer stores
+├─ state/       exercise/session/home/rest_timer/profile controllers
 ├─ screens/     app_shell, home, exercise_list, exercise_form,
-│               session_form, exercise_history, rest_timer
+│               session_form, exercise_history, rest_timer, profile
 └─ widgets/     empty/error/skeleton, pr_badge, one_rm_chart, set inputs, dll.
 ```
 

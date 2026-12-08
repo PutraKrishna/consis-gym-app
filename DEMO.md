@@ -47,6 +47,10 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
    menunjukkan preset custom tersimpan.
 10. **Persistensi** — tutup app sepenuhnya (recent apps → swipe), buka lagi.
     Beranda tetap menampilkan volume, PR, dan sesi terakhir. Data bertahan.
+11. **Profil** — ketuk avatar di kanan atas Beranda, ganti nama menjadi
+    `Rina`, pilih foto dari galeri, lalu **Simpan Profil**. Sapaan Beranda
+    berubah menjadi "Halo, Rina" dan avatar menampilkan foto. Tutup-buka app
+    untuk menunjukkan profil tetap tersimpan.
 
 ## Bukti kualitas (bila diminta)
 
@@ -56,7 +60,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 80 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 84 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.
