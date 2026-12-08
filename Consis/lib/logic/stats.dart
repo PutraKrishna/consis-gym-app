@@ -142,6 +142,106 @@ List<ChartPoint> filterChartPoints(
       .toList(growable: false);
 }
 
+/// One day of the consistency heatmap.
+class ConsistencyDay {
+  const ConsistencyDay({
+    required this.date,
+    required this.sessions,
+    required this.sets,
+    required this.volume,
+  });
+
+  final DateTime date;
+  final int sessions;
+  final int sets;
+  final double volume;
+
+  bool get active => sessions > 0;
+
+  /// 0 = rest, 1 = 1–4 set, 2 = 5–9 set, 3 = 10–14 set, 4 = 15+ set.
+  int get level {
+    if (sessions == 0) return 0;
+    if (sets < 5) return 1;
+    if (sets < 10) return 2;
+    if (sets < 15) return 3;
+    return 4;
+  }
+}
+
+class ConsistencyData {
+  const ConsistencyData({
+    required this.days,
+    required this.weeks,
+    required this.start,
+    required this.end,
+  });
+
+  /// 7 × [weeks] days, Monday first.
+  final List<ConsistencyDay> days;
+  final int weeks;
+  final DateTime start;
+  final DateTime end;
+
+  int get activeDays => days.where((day) => day.active).length;
+
+  int get totalSets =>
+      days.fold<int>(0, (sum, day) => sum + day.sets);
+
+  int get totalSessions =>
+      days.fold<int>(0, (sum, day) => sum + day.sessions);
+}
+
+/// Builds the last [weeks] calendar weeks (Monday → Sunday) ending with the
+/// current week. Days without training are included with zero counts so the
+/// grid always has 7 × weeks cells.
+ConsistencyData buildConsistency(
+  List<StatSession> sessions, {
+  DateTime? now,
+  int weeks = 12,
+}) {
+  final DateTime reference = dateOnly(now ?? DateTime.now());
+  final DateTime weekStart = reference.subtract(
+    Duration(days: reference.weekday - DateTime.monday),
+  );
+  final DateTime end = weekStart.add(const Duration(days: 6));
+  final DateTime start = weekStart.subtract(Duration(days: (weeks - 1) * 7));
+
+  final Map<DateTime, ({int sessions, int sets, double volume})> aggregates =
+      <DateTime, ({int sessions, int sets, double volume})>{};
+  for (final StatSession session in sessions) {
+    final DateTime day = dateOnly(session.date);
+    if (day.isBefore(start) || day.isAfter(end)) continue;
+    final ({int sessions, int sets, double volume})? current = aggregates[day];
+    aggregates[day] = (
+      sessions: (current?.sessions ?? 0) + 1,
+      sets: (current?.sets ?? 0) + session.sets.length,
+      volume: (current?.volume ?? 0) + sessionVolume(session.sets),
+    );
+  }
+
+  final List<ConsistencyDay> days = <ConsistencyDay>[];
+  for (int i = 0; i < weeks * 7; i++) {
+    final DateTime date = start.add(Duration(days: i));
+    final ({int sessions, int sets, double volume})? aggregate =
+        aggregates[date];
+    days.add(
+      ConsistencyDay(
+        date: date,
+        sessions: aggregate?.sessions ?? 0,
+        sets: aggregate?.sets ?? 0,
+        volume: aggregate?.volume ?? 0,
+      ),
+    );
+  }
+
+  return ConsistencyData(
+    days: List<ConsistencyDay>.unmodifiable(days),
+    weeks: weeks,
+    start: start,
+    end: end,
+  );
+}
+
 /// Highest 1RM across a session list, or null when empty.
 double? bestOneRepMaxOfSessions(List<WorkoutSession> sessions) {
   double? best;

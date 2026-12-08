@@ -41,6 +41,7 @@ class RecentSessionSummary {
 class HomeData {
   const HomeData({
     required this.weekly,
+    required this.consistency,
     required this.latestPr,
     required this.recentSessions,
     required this.exerciseCount,
@@ -48,6 +49,7 @@ class HomeData {
   });
 
   final WeeklyStats weekly;
+  final ConsistencyData consistency;
   final PrHighlight? latestPr;
   final List<RecentSessionSummary> recentSessions;
   final int exerciseCount;
@@ -163,6 +165,7 @@ class HomeController extends ChangeNotifier {
       _state = AsyncData<HomeData>(
         HomeData(
           weekly: computeWeeklyStats(statSessions),
+          consistency: buildConsistency(statSessions),
           latestPr: latestPr,
           recentSessions: List<RecentSessionSummary>.unmodifiable(recent),
           exerciseCount: exercises.length,
