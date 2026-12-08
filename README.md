@@ -60,7 +60,6 @@ Prasyarat: Flutter stable, Android SDK, dan perangkat/emulator Android
 (`sqflite` tidak berjalan di web).
 
 ```bash
-cd Consis
 flutter pub get
 flutter run                 # pilih perangkat Android
 flutter build apk --release # APK: build/app/outputs/flutter-apk/
@@ -76,7 +75,6 @@ D:/Android/Sdk/platform-tools/adb.exe install -r build/app/outputs/flutter-apk/a
 ## Test & analisis
 
 ```bash
-cd Consis
 flutter analyze   # harus "No issues found!"
 flutter test      # unit + widget test
 ```
@@ -111,7 +109,7 @@ Aturan penting:
 Struktur utama:
 
 ```
-Consis/lib/
+lib/
 ├─ core/        app_colors, dimens, app_theme, async_state, formatters, router
 ├─ models/      exercise, workout_session, set_entry, user_profile
 ├─ logic/       one_rep_max, personal_record, stats, validators
@@ -146,8 +144,8 @@ Index: `(exercise_id, date)` pada `sessions`, `(session_id)` pada `sets`.
 
 ## Dokumen
 
-- [RANCANGAN.md](RANCANGAN.md) — arsitektur, data, aturan bisnis, rencana test.
-- [DESIGN.md](DESIGN.md) — token warna, tipografi, komponen, wireframe, aksesibilitas.
-- [HANDOFF.md](HANDOFF.md) — keputusan final yang dikunci.
-- [BACKLOG.md](BACKLOG.md) — 14 issue + label + definisi selesai.
+- [RANCANGAN.md](docs/RANCANGAN.md) — arsitektur, data, aturan bisnis, rencana test.
+- [DESIGN.md](docs/DESIGN.md) — token warna, tipografi, komponen, wireframe, aksesibilitas.
+- [HANDOFF.md](docs/HANDOFF.md) — keputusan final yang dikunci.
+- [BACKLOG.md](docs/BACKLOG.md) — 14 issue + label + definisi selesai.
 - [DEMO.md](DEMO.md) — skrip demo presentasi.

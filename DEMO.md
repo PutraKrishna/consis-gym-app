@@ -62,7 +62,6 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 ## Bukti kualitas (bila diminta)
 
 ```bash
-cd Consis
 flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
