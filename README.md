@@ -14,8 +14,8 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
 ## Fitur
 
 - **Beranda** — volume minggu ini + delta, sparkline 7 hari, PR terbaru, sesi
-  terakhir, kalender konsistensi 12 minggu, kartu putih **Catat Latihan**, dan
-  aksi cepat Gerakan/Timer.
+  terakhir, kalender konsistensi 52 minggu (scroll horizontal), kartu putih
+  **Catat Latihan**, dan aksi cepat Gerakan/Timer.
 - **Gerakan** — daftar dengan pencarian, filter kelompok otot, 1RM terbaik,
   tambah/edit/hapus, dan tombol isi 6 gerakan contoh.
 - **Catat/Edit Sesi** — tanggal, pemilih gerakan, set dinamis dengan input

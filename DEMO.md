@@ -54,9 +54,10 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 12. **Tema** — ketuk toggle di samping avatar: ikon bulan di bulatan berganti
     matahari dan seluruh app berganti ke tema terang; ketuk lagi untuk kembali
     gelap. Tutup-buka app untuk menunjukkan pilihan tema tersimpan.
-13. **Konsistensi** — gulir Beranda ke bagian Konsistensi: heatmap 12 minggu
-    dengan sel yang makin putih sesuai jumlah set per hari, ringkasan
-    "X hari · Y set", legenda, dan tooltip tanggal + set saat sel ditekan lama.
+13. **Konsistensi** — gulir Beranda ke bagian Konsistensi: heatmap 52 minggu
+    dengan sel yang makin putih sesuai jumlah set per hari, label bulan dan
+    Sen/Rab/Jum/Min, ringkasan "X hari · Y set", legenda, dan tooltip tanggal +
+    set saat sel ditekan lama. Geser heatmap ke kiri untuk melihat minggu lama.
 
 ## Bukti kualitas (bila diminta)
 
@@ -66,7 +67,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 88 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 89 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.

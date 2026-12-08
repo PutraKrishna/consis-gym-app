@@ -165,7 +165,7 @@ class HomeController extends ChangeNotifier {
       _state = AsyncData<HomeData>(
         HomeData(
           weekly: computeWeeklyStats(statSessions),
-          consistency: buildConsistency(statSessions),
+          consistency: buildConsistency(statSessions, weeks: 52),
           latestPr: latestPr,
           recentSessions: List<RecentSessionSummary>.unmodifiable(recent),
           exerciseCount: exercises.length,
