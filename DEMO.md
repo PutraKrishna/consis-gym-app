@@ -51,6 +51,9 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
     `Rina`, pilih foto dari galeri, lalu **Simpan Profil**. Sapaan Beranda
     berubah menjadi "Halo, Rina" dan avatar menampilkan foto. Tutup-buka app
     untuk menunjukkan profil tetap tersimpan.
+12. **Tema** — ketuk toggle di samping avatar: ikon bulan di bulatan berganti
+    matahari dan seluruh app berganti ke tema terang; ketuk lagi untuk kembali
+    gelap. Tutup-buka app untuk menunjukkan pilihan tema tersimpan.
 
 ## Bukti kualitas (bila diminta)
 
@@ -60,7 +63,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 84 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 86 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.
