@@ -11,15 +11,18 @@ import '../core/formatters.dart';
 import '../models/exercise.dart';
 import '../state/exercise_controller.dart';
 import '../state/home_controller.dart';
+import '../state/profile_controller.dart';
 import '../state/session_controller.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_state.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/pr_badge.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/section_header.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/sparkline.dart';
 import 'exercise_history_screen.dart';
+import 'profile_screen.dart';
 import 'session_form_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -42,6 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     Future<void>.microtask(context.read<HomeController>().load);
     Future<void>.microtask(context.read<ExerciseController>().load);
+    Future<void>.microtask(context.read<ProfileController>().load);
   }
 
   Future<void> _openSession() async {
@@ -129,8 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
               AppSpacing.navClearance,
             ),
             children: <Widget>[
-              _Header(data: data),
-              const SizedBox(height: AppSpacing.lg),
+              _Header(data: data),              const SizedBox(height: AppSpacing.lg),
               _WeeklyHero(
                 data: data,
                 onEmptyPrimary: data.exerciseCount == 0 ? _seed : _openSession,
@@ -223,22 +226,48 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
-    return Column(
+    final ProfileController profile = context.watch<ProfileController>();
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          Formatters.dateOverline(DateTime.now()),
-          style: context.type.overline,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                Formatters.dateOverline(DateTime.now()),
+                style: context.type.overline,
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              Text('Halo, ${profile.name}', style: context.type.h1),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                'Latih. Catat. Konsisten.',
+                style: context.type.body.copyWith(color: colors.textMuted),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: AppSpacing.xxs),
-        Text('Halo, Putra', style: context.type.h1),
-        const SizedBox(height: AppSpacing.xxs),
-        Text(
-          'Latih. Catat. Konsisten.',
-          style: context.type.body.copyWith(color: colors.textMuted),
+        const SizedBox(width: AppSpacing.sm),
+        ProfileAvatar(
+          name: profile.name,
+          photoPath: profile.photoPath,
+          onTap: () => _openProfile(context),
         ),
       ],
     );
+  }
+
+  Future<void> _openProfile(BuildContext context) async {
+    final bool? saved = await AppRouter.push<bool>(
+      context,
+      const ProfileScreen(),
+    );
+    if (saved == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profil disimpan')),
+      );
+    }
   }
 }
 

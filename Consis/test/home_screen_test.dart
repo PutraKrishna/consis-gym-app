@@ -4,6 +4,8 @@ import 'package:consis/core/app_theme.dart';
 import 'package:consis/screens/home_screen.dart';
 import 'package:consis/state/exercise_controller.dart';
 import 'package:consis/state/home_controller.dart';
+import 'package:consis/state/profile_controller.dart';
+import 'package:consis/models/user_profile.dart';
 import 'package:consis/widgets/error_state.dart';
 import 'package:consis/widgets/skeleton.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,13 +15,16 @@ import 'package:provider/provider.dart';
 
 import 'support/fakes.dart';
 
-Widget wrapHome(HomeController home, ExerciseController exercises) {
+Widget wrapHome(HomeController home, ExerciseController exercises, {ProfileController? profile}) {
   return MaterialApp(
     theme: AppTheme.dark,
     home: MultiProvider(
       providers: [
         ChangeNotifierProvider<HomeController>.value(value: home),
         ChangeNotifierProvider<ExerciseController>.value(value: exercises),
+        ChangeNotifierProvider<ProfileController>.value(
+          value: profile ?? ProfileController(store: MemoryProfileStore()),
+        ),
       ],
       child: HomeScreen(onOpenExercises: () {}, onOpenTimer: () {}),
     ),
@@ -82,6 +87,28 @@ void main() {
     expect(find.byType(ErrorState), findsOneWidget);
     expect(find.text('Gagal memuat data. Coba lagi.'), findsOneWidget);
     expect(find.text('Coba lagi'), findsOneWidget);
+  });
+
+  testWidgets('sapaan Beranda mengikuti nama profil tersimpan', (tester) async {
+    await useTallSurface(tester);
+    final HomeController home = HomeController(
+      exerciseRepository: FakeExerciseRepository(),
+      sessionRepository: FakeSessionRepository(),
+    );
+    final ExerciseController exercises = ExerciseController(
+      exerciseRepository: FakeExerciseRepository(),
+      sessionRepository: FakeSessionRepository(),
+    );
+    final ProfileController profile = ProfileController(
+      store: MemoryProfileStore(const UserProfile(name: 'Rina')),
+    );
+
+    await tester.pumpWidget(
+      wrapHome(home, exercises, profile: profile),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Halo, Rina'), findsOneWidget);
   });
 }
 

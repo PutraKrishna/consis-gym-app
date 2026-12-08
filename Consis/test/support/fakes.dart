@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:consis/models/exercise.dart';
+import 'package:consis/models/user_profile.dart';
 import 'package:consis/models/workout_session.dart';
 import 'package:consis/services/exercise_repository.dart';
+import 'package:consis/services/profile_store.dart';
 import 'package:consis/services/session_repository.dart';
 import 'package:consis/services/timer_alert.dart';
 
@@ -105,4 +107,18 @@ class FakeTimerAlert implements TimerAlert {
 
   @override
   Future<void> dispose() async => disposed = true;
+}
+
+class MemoryProfileStore implements ProfileStore {
+  MemoryProfileStore([this.saved]);
+
+  UserProfile? saved;
+
+  @override
+  Future<UserProfile?> load() async => saved;
+
+  @override
+  Future<void> save(UserProfile profile) async {
+    saved = profile;
+  }
 }

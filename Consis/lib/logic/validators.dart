@@ -20,8 +20,17 @@ String? validateExerciseName(String? value) {
   return null;
 }
 
-String? validateMuscleGroup(String? value) {
-  final String group = (value ?? '').trim();
+String? validateProfileName(String? value) {
+  final String name = (value ?? '').trim();
+  if (name.isEmpty) return 'Nama wajib diisi';
+  if (name.length < 2) return 'Minimal 2 karakter';
+  if (name.length > kMaxProfileNameLength) {
+    return 'Maksimal $kMaxProfileNameLength karakter';
+  }
+  return null;
+}
+
+String? validateMuscleGroup(String? value) {  final String group = (value ?? '').trim();
   if (group.isEmpty || !kMuscleGroups.contains(group)) {
     return 'Pilih kelompok otot';
   }
