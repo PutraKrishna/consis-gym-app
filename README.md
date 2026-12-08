@@ -141,11 +141,3 @@ Index: `(exercise_id, date)` pada `sessions`, `(session_id)` pada `sets`.
 - Urutan analisis: tanggal → `created_at` → `set_index`.
 - Format angka: desimal koma, ribuan titik; 1RM selalu satu desimal
   (`133,3 kg`).
-
-## Dokumen
-
-- [RANCANGAN.md](docs/RANCANGAN.md) — arsitektur, data, aturan bisnis, rencana test.
-- [DESIGN.md](docs/DESIGN.md) — token warna, tipografi, komponen, wireframe, aksesibilitas.
-- [HANDOFF.md](docs/HANDOFF.md) — keputusan final yang dikunci.
-- [BACKLOG.md](docs/BACKLOG.md) — 14 issue + label + definisi selesai.
-- [DEMO.md](DEMO.md) — skrip demo presentasi.
