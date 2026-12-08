@@ -50,7 +50,6 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
   Exercise? _exercise;
   final List<_SetDraft> _drafts = <_SetDraft>[];
   final TextEditingController _note = TextEditingController();
-  bool _noteOpen = false;
   bool _saving = false;
   bool _dirty = false;
   bool _prefilled = false;
@@ -572,27 +571,15 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
             ],
             const SizedBox(height: AppSpacing.sm),
             _TimerStrip(),
-            const SizedBox(height: AppSpacing.xs),
-            if (!_noteOpen)
-              TextButton.icon(
-                onPressed: () => setState(() => _noteOpen = true),
-                icon: const Icon(Icons.notes, size: 18),
-                label: Text(
-                  _note.text.isEmpty ? 'Tambah catatan' : 'Catatan',
-                ),
-                style: TextButton.styleFrom(
-                  foregroundColor: colors.textMuted,
-                  minimumSize: const Size(AppSize.minTouch, 44),
-                ),
-              )
-            else
-              AppTextField(
-                controller: _note,
-                label: 'Catatan',
-                hint: 'Opsional, maks. 200 karakter',
-                maxLength: kMaxSessionNoteLength,
-                onChanged: (_) => _markDirty(),
-              ),
+            const SizedBox(height: AppSpacing.md),
+            AppTextField(
+              controller: _note,
+              label: 'Catatan',
+              hint: 'Opsional, mis. tempo, RPE, atau catatan form',
+              maxLength: kMaxSessionNoteLength,
+              textInputAction: TextInputAction.newline,
+              onChanged: (_) => _markDirty(),
+            ),
             if (_errors.isNotEmpty) ...<Widget>[
               const SizedBox(height: AppSpacing.md),
               for (final String error in _errors)
