@@ -56,7 +56,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 75 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 80 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.
