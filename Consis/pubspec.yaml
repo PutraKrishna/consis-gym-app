@@ -21,6 +21,8 @@ dependencies:
   intl: ^0.20.3
   material_ui: ^1.13.0
   cupertino_ui: ^1.1.8
+  audioplayers: ^6.8.1
+  vibration: ^3.3.0
 
 dev_dependencies:
   flutter_test:
@@ -30,6 +32,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/sounds/rest_done.wav
 
   fonts:
     - family: PlusJakartaSans

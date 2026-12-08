@@ -2,6 +2,8 @@ import 'package:consis/core/async_state.dart';
 import 'package:consis/state/rest_timer_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/fakes.dart';
+
 void main() {
   group('AsyncState', () {
     test('loading/data/error saling eksklusif', () {
@@ -20,7 +22,7 @@ void main() {
 
   group('RestTimerController', () {
     test('default 90 detik, idle dan progress nol', () {
-      final RestTimerController timer = RestTimerController();
+      final RestTimerController timer = RestTimerController(alert: FakeTimerAlert());
       addTearDown(timer.dispose);
 
       expect(timer.presetSeconds, 90);
@@ -31,7 +33,7 @@ void main() {
     });
 
     test('preset mengganti durasi dan mereset status', () {
-      final RestTimerController timer = RestTimerController();
+      final RestTimerController timer = RestTimerController(alert: FakeTimerAlert());
       addTearDown(timer.dispose);
 
       timer.selectPreset(180);
@@ -41,7 +43,7 @@ void main() {
     });
 
     test('start lalu pause menjaga sisa waktu dan tidak berjalan', () async {
-      final RestTimerController timer = RestTimerController(initialSeconds: 120);
+      final RestTimerController timer = RestTimerController(initialSeconds: 120, alert: FakeTimerAlert());
       addTearDown(timer.dispose);
 
       timer.start();
@@ -53,7 +55,7 @@ void main() {
     });
 
     test('reset mengembalikan ke preset, skip menandai selesai', () {
-      final RestTimerController timer = RestTimerController();
+      final RestTimerController timer = RestTimerController(alert: FakeTimerAlert());
       addTearDown(timer.dispose);
 
       timer.start();
