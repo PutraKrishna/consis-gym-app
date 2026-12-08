@@ -64,6 +64,18 @@ void main() {
     );
   });
 
+  test('52 minggu menghasilkan 364 hari dan mulai 15 Des 2025', () {
+    final ConsistencyData data = buildConsistency(
+      const <StatSession>[],
+      now: DateTime(2026, 12, 9),
+      weeks: 52,
+    );
+    expect(data.days.length, 364);
+    expect(data.start, DateTime(2025, 12, 15));
+    expect(data.end, DateTime(2026, 12, 13));
+    expect(data.activeDays, 0);
+  });
+
   testWidgets('widget heatmap menampilkan grid, ringkasan dan legenda', (
     tester,
   ) async {
@@ -78,6 +90,7 @@ void main() {
         statSession(DateTime(2026, 12, 8), 12),
       ],
       now: DateTime(2026, 12, 9),
+      weeks: 52,
     );
 
     await tester.pumpWidget(
@@ -94,7 +107,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.byKey(const Key('consistency-2026-09-21')),
+      find.byKey(const Key('consistency-2025-12-15')),
       findsOneWidget,
     );
     expect(
@@ -105,8 +118,15 @@ void main() {
     expect(find.text('Sep'), findsOneWidget);
     expect(find.text('Okt'), findsOneWidget);
     expect(find.text('Sen'), findsOneWidget);
+    expect(find.text('Min'), findsOneWidget);
     expect(find.text('Sedikit'), findsOneWidget);
     expect(find.text('Banyak'), findsOneWidget);
     expect(tester.takeException(), isNull);
+
+    final SingleChildScrollView scroll = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView),
+    );
+    expect(scroll.controller!.offset, greaterThan(0),
+        reason: 'mulai dari minggu terbaru di kanan');
   });
 }
