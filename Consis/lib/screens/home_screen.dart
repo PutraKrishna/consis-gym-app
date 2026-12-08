@@ -429,7 +429,14 @@ class _QuickAction extends StatelessWidget {
             children: <Widget>[
               Icon(icon, size: AppSize.iconInline, color: colors.textMuted),
               const SizedBox(width: AppSpacing.xs),
-              Text(label, style: context.type.bodyStrong),
+              Flexible(
+                child: Text(
+                  label,
+                  style: context.type.bodyStrong,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           ),
         ),
@@ -452,35 +459,58 @@ class _PrCard extends StatelessWidget {
       onTap: onTap,
       semanticLabel:
           'PR ${pr.exerciseName}, ${Formatters.weight(pr.oneRepMax)}',
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: colors.surfaceAlt,
-              shape: BoxShape.circle,
-              border: Border.all(color: colors.border, width: AppSize.border),
-            ),
-            child: Icon(Icons.emoji_events, color: colors.accent, size: 20),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(pr.exerciseName, style: context.type.bodyStrong),
-                const SizedBox(height: 2),
-                Text(
-                  'PR · ${Formatters.dateShort(pr.date)}',
-                  style: context.type.caption.copyWith(color: colors.textMuted),
+          Row(
+            children: <Widget>[
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: colors.surfaceAlt,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: colors.border,
+                    width: AppSize.border,
+                  ),
                 ),
-              ],
-            ),
+                child: Icon(
+                  Icons.emoji_events,
+                  color: colors.accent,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  pr.exerciseName,
+                  style: context.type.bodyStrong,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              const PrBadge(),
+            ],
           ),
-          Text(Formatters.weight(pr.oneRepMax), style: context.type.h3),
-          const SizedBox(width: AppSpacing.xxs),
-          const PrBadge(),
+          const SizedBox(height: AppSpacing.xs),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  Formatters.dateShort(pr.date),
+                  style: context.type.caption.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+              ),
+              Text(
+                Formatters.weight(pr.oneRepMax),
+                style: context.type.h3,
+              ),
+            ],
+          ),
         ],
       ),
     );
