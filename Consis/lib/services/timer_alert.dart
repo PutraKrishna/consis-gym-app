@@ -42,7 +42,6 @@ class DeviceTimerAlert implements TimerAlert {
       await _player.play(
         AssetSource('sounds/rest_done.wav'),
         volume: 1,
-        mode: PlayerMode.lowLatency,
       );
     } catch (error) {
       debugPrint('TimerAlert sound failed: $error');
