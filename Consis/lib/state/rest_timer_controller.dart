@@ -1,19 +1,25 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 
 import '../core/constants.dart';
+import '../services/timer_alert.dart';
 
 /// Rest countdown that survives the screen being closed.
 ///
 /// Remaining time is derived from an absolute deadline, so a paused ticker in
 /// the background never makes the timer drift.
 class RestTimerController extends ChangeNotifier {
-  RestTimerController({int initialSeconds = kDefaultRestSeconds})
-    : _presetSeconds = initialSeconds,
-      _remainingSeconds = initialSeconds;
+  RestTimerController({
+    int initialSeconds = kDefaultRestSeconds,
+    TimerAlert? alert,
+  }) : _presetSeconds = initialSeconds,
+       _remainingSeconds = initialSeconds,
+       _alert = alert ?? DeviceTimerAlert(),
+       _ownsAlert = alert == null;
 
+  final TimerAlert _alert;
+  final bool _ownsAlert;
   Timer? _ticker;
   DateTime? _deadline;
   int _presetSeconds;
@@ -119,18 +125,16 @@ class RestTimerController extends ChangeNotifier {
   }
 
   Future<void> _notifyCompletion() async {
-    try {
-      await SystemSound.play(SystemSoundType.alert);
-      await HapticFeedback.heavyImpact();
-    } catch (_) {
-      // Platform channels are unavailable in pure widget tests; ignore.
-    }
+    await _alert.play();
   }
 
   @override
   void dispose() {
     _ticker?.cancel();
     _ticker = null;
+    if (_ownsAlert) {
+      unawaited(_alert.dispose());
+    }
     super.dispose();
   }
 }

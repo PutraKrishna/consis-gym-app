@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'support/fakes.dart';
+
 Widget wrapTimer(RestTimerController timer) {
   return MaterialApp(
     theme: AppTheme.dark,
@@ -24,7 +26,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final RestTimerController timer = RestTimerController();
+    final FakeTimerAlert alert = FakeTimerAlert();
+    final RestTimerController timer = RestTimerController(alert: alert);
     addTearDown(timer.dispose);
 
     await tester.pumpWidget(wrapTimer(timer));
@@ -41,5 +44,6 @@ void main() {
     await tester.pump();
     expect(find.text('Istirahat selesai'), findsOneWidget);
     expect(find.text('Ulangi 60 s'), findsOneWidget);
+    expect(alert.plays, 1);
   });
 }

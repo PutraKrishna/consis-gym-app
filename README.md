@@ -42,6 +42,7 @@ Ambil dari HP saat demo; lihat [DEMO.md](DEMO.md) untuk alur presentasi.
 | Grafik | `fl_chart` |
 | Format | `intl` locale `id_ID` |
 | Font | Plus Jakarta Sans (dibundel, 400–800) |
+| Timer | `audioplayers` + `vibration` (aset bunyi dibundel) |
 | Test | `flutter_test`, `sqflite_common_ffi` untuk test DB |
 
 ## Menjalankan

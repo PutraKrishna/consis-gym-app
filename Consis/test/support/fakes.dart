@@ -4,6 +4,7 @@ import 'package:consis/models/exercise.dart';
 import 'package:consis/models/workout_session.dart';
 import 'package:consis/services/exercise_repository.dart';
 import 'package:consis/services/session_repository.dart';
+import 'package:consis/services/timer_alert.dart';
 
 /// Test double for ExerciseRepository. Set [error] to make reads fail and
 /// [gate] to keep a call pending (loading-state tests).
@@ -92,4 +93,16 @@ class FakeSessionRepository implements SessionRepository {
 
 extension<T> on Iterable<T> {
   T? get firstOrNull => isEmpty ? null : first;
+}
+
+/// Counts alert invocations without touching audio or haptics.
+class FakeTimerAlert implements TimerAlert {
+  int plays = 0;
+  bool disposed = false;
+
+  @override
+  Future<void> play() async => plays++;
+
+  @override
+  Future<void> dispose() async => disposed = true;
 }
