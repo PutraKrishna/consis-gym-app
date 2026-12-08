@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -7,16 +8,42 @@ import '../core/constants.dart';
 import '../core/dimens.dart';
 import '../core/formatters.dart';
 import '../state/rest_timer_controller.dart';
+import '../widgets/app_text_field.dart';
 
 /// Rest timer. Shown as the third tab, and pushed full screen from the
 /// session form with a back button.
-class RestTimerScreen extends StatelessWidget {
+class RestTimerScreen extends StatefulWidget {
   const RestTimerScreen({super.key, this.showBack = false, this.contextLabel});
 
   final bool showBack;
 
   /// Exercise name to show above the ring (from the session form).
   final String? contextLabel;
+
+  @override
+  State<RestTimerScreen> createState() => _RestTimerScreenState();
+}
+
+class _RestTimerScreenState extends State<RestTimerScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final RestTimerController timer = context.read<RestTimerController>();
+    Future<void>.microtask(timer.loadCustomPresets);
+  }
+
+  Future<void> _openCustomPicker(RestTimerController timer) async {
+    final int? seconds = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return _CustomRestSheet(initialSeconds: timer.presetSeconds);
+      },
+    );
+    if (seconds == null || !mounted) return;
+    await timer.addCustomPreset(seconds);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +65,7 @@ class RestTimerScreen extends StatelessWidget {
             Text('ISTIRAHAT', style: context.type.overline),
             const SizedBox(height: AppSpacing.xxs),
             Text(
-              contextLabel ?? 'Timer Istirahat',
+              widget.contextLabel ?? 'Timer Istirahat',
               style: context.type.h2,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -64,47 +91,87 @@ class RestTimerScreen extends StatelessWidget {
                         semanticsValue: '${timer.remainingSeconds}',
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(AppSpacing.xxl),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              Formatters.clock(timer.remainingSeconds),
-                              style: context.type.timer,
-                            ),
+                    Semantics(
+                      button: true,
+                      label: 'Atur waktu istirahat',
+                      child: InkResponse(
+                        onTap: () => _openCustomPicker(timer),
+                        radius: AppSize.timerRing / 2,
+                        containedInkWell: true,
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.xxl),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  Formatters.clock(timer.remainingSeconds),
+                                  style: context.type.timer,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.xxs),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Text(
+                                      timer.completed
+                                          ? 'Istirahat selesai'
+                                          : 'tersisa',
+                                      style: context.type.caption.copyWith(
+                                        color: timer.completed
+                                            ? colors.accent
+                                            : colors.textMuted,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(width: AppSpacing.xxs),
+                                    Icon(
+                                      Icons.edit_outlined,
+                                      size: 13,
+                                      color: colors.textMuted,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: AppSpacing.xxs),
-                          Text(
-                            timer.completed ? 'Istirahat selesai' : 'tersisa',
-                            style: context.type.caption.copyWith(
-                              color: timer.completed
-                                  ? colors.accent
-                                  : colors.textMuted,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Ketuk waktu untuk mengatur durasi',
+              textAlign: TextAlign.center,
+              style: context.type.caption.copyWith(color: colors.textMuted),
+            ),
+            const SizedBox(height: AppSpacing.lg),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: AppSpacing.xs,
               runSpacing: AppSpacing.xs,
               children: <Widget>[
                 for (final int preset in kRestPresets)
-                  ChoiceChip(
-                    label: Text('$preset s'),
+                  _PresetPill(
+                    label: '$preset s',
                     selected: timer.presetSeconds == preset,
-                    showCheckmark: false,
-                    onSelected: (_) => timer.selectPreset(preset),
+                    onTap: () => timer.selectPreset(preset),
+                  ),
+                for (final int custom in timer.customPresets)
+                  _PresetPill(
+                    label: '$custom s',
+                    selected: timer.presetSeconds == custom,
+                    custom: true,
+                    onTap: () => timer.selectPreset(custom),
+                    onDelete: () {
+                      timer.removeCustomPreset(custom);
+                    },
                   ),
               ],
             ),
@@ -162,12 +229,89 @@ class RestTimerScreen extends StatelessWidget {
       ),
     );
 
-    if (!showBack) {
+    if (!widget.showBack) {
       return Material(color: Colors.transparent, child: content);
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Timer Istirahat')),
       body: content,
+    );
+  }
+}
+
+/// 36 dp pill; a selected custom preset reveals a close icon to delete it.
+class _PresetPill extends StatelessWidget {
+  const _PresetPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.custom = false,
+    this.onDelete,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool custom;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final Color foreground = selected ? colors.ink : colors.text;
+    final bool showDelete = custom && selected && onDelete != null;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: 'Istirahat $label',
+      child: Material(
+        color: selected ? colors.accent : colors.surfaceAlt,
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: selected ? colors.accent : colors.borderInteractive,
+            width: AppSize.border,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            height: AppSize.chipHeight,
+            padding: EdgeInsets.only(
+              left: AppSpacing.sm,
+              right: showDelete ? AppSpacing.xxs : AppSpacing.sm,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  label,
+                  style: context.type.label.copyWith(color: foreground),
+                ),
+                if (showDelete) ...<Widget>[
+                  const SizedBox(width: AppSpacing.xxs),
+                  Tooltip(
+                    message: 'Hapus preset $label',
+                    child: InkResponse(
+                      onTap: onDelete,
+                      radius: 18,
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xxs),
+                        child: Icon(
+                          Icons.close,
+                          size: 16,
+                          color: foreground,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -221,6 +365,144 @@ class _RoundControl extends StatelessWidget {
                 color: foreground,
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom sheet to enter a custom rest duration in minutes and seconds.
+class _CustomRestSheet extends StatefulWidget {
+  const _CustomRestSheet({required this.initialSeconds});
+
+  final int initialSeconds;
+
+  @override
+  State<_CustomRestSheet> createState() => _CustomRestSheetState();
+}
+
+class _CustomRestSheetState extends State<_CustomRestSheet> {
+  late final TextEditingController _minutes = TextEditingController(
+    text: '${widget.initialSeconds ~/ 60}',
+  );
+  late final TextEditingController _seconds = TextEditingController(
+    text: '${widget.initialSeconds % 60}'.padLeft(2, '0'),
+  );
+
+  int get _totalSeconds {
+    final int minutes = int.tryParse(_minutes.text.trim()) ?? 0;
+    final int seconds = int.tryParse(_seconds.text.trim()) ?? 0;
+    return minutes * 60 + seconds;
+  }
+
+  String? get _error {
+    final int minutes = int.tryParse(_minutes.text.trim()) ?? 0;
+    final int seconds = int.tryParse(_seconds.text.trim()) ?? 0;
+    if (seconds > 59) return 'Detik harus 0–59';
+    if (minutes > 60) return 'Maksimal 60 menit';
+    final int total = _totalSeconds;
+    if (total < kMinRestSeconds) return 'Minimal $kMinRestSeconds detik';
+    if (total > kMaxRestSeconds) return 'Maksimal 60 menit';
+    return null;
+  }
+
+  @override
+  void dispose() {
+    _minutes.dispose();
+    _seconds.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final String? error = _error;
+    return Padding(
+      padding: EdgeInsets.only(
+        left: AppSpacing.screen,
+        right: AppSpacing.screen,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.xl,
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text('Atur waktu istirahat', style: context.type.h3),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                'Durasi akan disimpan sebagai pill dan bisa dihapus kapan saja.',
+                style: context.type.caption.copyWith(color: colors.textMuted),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Center(
+                child: Text(
+                  Formatters.clock(_totalSeconds),
+                  style: context.type.h1,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: AppTextField(
+                      key: const Key('custom-minutes'),
+                      controller: _minutes,
+                      label: 'Menit',
+                      hint: '0',
+                      keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(2),
+                      ],
+                      textInputAction: TextInputAction.next,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: AppTextField(
+                      key: const Key('custom-seconds'),
+                      controller: _seconds,
+                      label: 'Detik',
+                      hint: '00',
+                      keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(2),
+                      ],
+                      textInputAction: TextInputAction.done,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                ],
+              ),
+              if (error != null) ...<Widget>[
+                const SizedBox(height: AppSpacing.xs),
+                Row(
+                  children: <Widget>[
+                    Icon(Icons.error_outline, size: 14, color: colors.danger),
+                    const SizedBox(width: 4),
+                    Text(
+                      error,
+                      style: context.type.caption.copyWith(
+                        color: colors.danger,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              FilledButton(
+                onPressed: error == null
+                    ? () => Navigator.of(context).pop(_totalSeconds)
+                    : null,
+                child: const Text('Pakai & Simpan'),
+              ),
+            ],
           ),
         ),
       ),

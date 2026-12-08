@@ -24,7 +24,9 @@ grafik 1RM, PR, dan bonus timer istirahat.
   terakhir, filter 1B/3B/1T/Semua, tabel "Lihat data", timeline rekor, daftar
   sesi dengan edit/hapus.
 - **Timer** — countdown ring, preset 60/90/120/180 detik, start/pause/reset/skip,
-  bunyi + getar saat selesai; tetap akurat setelah app di-background.
+  bunyi + getar saat selesai; tetap akurat setelah app di-background. Ketuk
+  angka waktu di ring untuk membuat preset custom (menit + detik) yang
+  tersimpan; pill custom yang aktif menampilkan ikon close untuk menghapusnya.
 - Tema monokrom gelap (default) dan terang, aksen putih, merah hanya untuk
   error/hapus. Semua state kosong/loading/error tersedia.
 
@@ -42,7 +44,7 @@ Ambil dari HP saat demo; lihat [DEMO.md](DEMO.md) untuk alur presentasi.
 | Grafik | `fl_chart` |
 | Format | `intl` locale `id_ID` |
 | Font | Plus Jakarta Sans (dibundel, 400–800) |
-| Timer | `audioplayers` + `vibration` (aset bunyi dibundel) |
+| Timer | `audioplayers` + `vibration` (aset bunyi dibundel), `shared_preferences` untuk preset custom |
 | Test | `flutter_test`, `sqflite_common_ffi` untuk test DB |
 
 ## Menjalankan

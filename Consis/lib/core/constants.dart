@@ -18,6 +18,12 @@ const int kDefaultRestSeconds = 90;
 /// Rest presets shown as chips on the timer tab.
 const List<int> kRestPresets = <int>[60, 90, 120, 180];
 
+/// Minimum custom rest duration the user can set.
+const int kMinRestSeconds = 10;
+
+/// Maximum custom rest duration (60 minutes).
+const int kMaxRestSeconds = 3600;
+
 /// Maximum note length on a session.
 const int kMaxSessionNoteLength = 200;
 
