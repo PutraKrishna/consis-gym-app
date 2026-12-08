@@ -1,17 +1,34 @@
-# consis
+# Consis — Flutter app
 
-A new Flutter project.
+Aplikasi Flutter **Consis** (catatan latihan gym, 1RM, PR, grafik, timer).
+Dokumentasi lengkap, arsitektur, skema DB, dan skrip demo ada di
+[README utama](../README.md) dan [DEMO.md](../DEMO.md).
 
-## Getting Started
+## Quick start
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run            # Android (sqflite tidak mendukung web)
+flutter analyze
+flutter test
+```
 
-A few resources to get you started if this is your first Flutter project:
+APK: `flutter build apk --release` → `build/app/outputs/flutter-apk/`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Struktur singkat
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/core/` — token warna/tema, dimensi, formatter Indonesia, AsyncState, router.
+- `lib/models/` — Exercise, WorkoutSession, SetEntry + `fromMap`/`toMap`.
+- `lib/logic/` — Epley 1RM, deteksi PR, statistik mingguan, validator (Dart murni).
+- `lib/services/` — database sqflite + repository.
+- `lib/state/` — controller Provider.
+- `lib/screens/` — 6 layar + app shell 3 tab.
+- `lib/widgets/` — komponen bersama (chart, badge PR, input inline, state).
+
+## Catatan
+
+- 1RM/PR/volume **tidak disimpan**; dihitung ulang dari set mentah.
+- Data contoh hanya dimasukkan lewat tombol "Isi contoh gerakan", tidak
+  auto-seed.
+- Font Plus Jakarta Sans dibundel di `assets/fonts/` agar demo tetap jalan
+  tanpa internet.
