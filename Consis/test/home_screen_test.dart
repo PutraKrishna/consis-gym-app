@@ -5,6 +5,7 @@ import 'package:consis/screens/home_screen.dart';
 import 'package:consis/state/exercise_controller.dart';
 import 'package:consis/state/home_controller.dart';
 import 'package:consis/state/profile_controller.dart';
+import 'package:consis/state/theme_controller.dart';
 import 'package:consis/models/user_profile.dart';
 import 'package:consis/widgets/error_state.dart';
 import 'package:consis/widgets/skeleton.dart';
@@ -24,6 +25,9 @@ Widget wrapHome(HomeController home, ExerciseController exercises, {ProfileContr
         ChangeNotifierProvider<ExerciseController>.value(value: exercises),
         ChangeNotifierProvider<ProfileController>.value(
           value: profile ?? ProfileController(store: MemoryProfileStore()),
+        ),
+        ChangeNotifierProvider<ThemeController>(
+          create: (_) => ThemeController(store: MemoryThemeStore()),
         ),
       ],
       child: HomeScreen(onOpenExercises: () {}, onOpenTimer: () {}),

@@ -21,6 +21,7 @@ import '../widgets/profile_avatar.dart';
 import '../widgets/section_header.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/sparkline.dart';
+import '../widgets/theme_toggle.dart';
 import 'exercise_history_screen.dart';
 import 'profile_screen.dart';
 import 'session_form_screen.dart';
@@ -227,32 +228,32 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
     final ProfileController profile = context.watch<ProfileController>();
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
                 Formatters.dateOverline(DateTime.now()),
                 style: context.type.overline,
               ),
-              const SizedBox(height: AppSpacing.xxs),
-              Text('Halo, ${profile.name}', style: context.type.h1),
-              const SizedBox(height: AppSpacing.xxs),
-              Text(
-                'Latih. Catat. Konsisten.',
-                style: context.type.body.copyWith(color: colors.textMuted),
-              ),
-            ],
-          ),
+            ),
+            const ThemeToggle(),
+            const SizedBox(width: AppSpacing.xs),
+            ProfileAvatar(
+              name: profile.name,
+              photoPath: profile.photoPath,
+              onTap: () => _openProfile(context),
+            ),
+          ],
         ),
-        const SizedBox(width: AppSpacing.sm),
-        ProfileAvatar(
-          name: profile.name,
-          photoPath: profile.photoPath,
-          onTap: () => _openProfile(context),
+        const SizedBox(height: AppSpacing.xxs),
+        Text('Halo, ${profile.name}', style: context.type.h1),
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          'Latih. Catat. Konsisten.',
+          style: context.type.body.copyWith(color: colors.textMuted),
         ),
       ],
     );

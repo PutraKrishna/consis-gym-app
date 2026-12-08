@@ -30,6 +30,8 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
 - **Profil** — avatar di Beranda membuka layar profil; ganti nama tampilan dan
   foto dari galeri (disalin ke dokumen app), hapus foto, nama langsung dipakai
   di sapaan "Halo, <nama>".
+- **Tema** — toggle gelap/terang di header Beranda dengan ikon bulan/matahari
+  di dalam bulatan; pilihan tersimpan dan dipakai seluruh aplikasi.
 - Tema monokrom gelap (default) dan terang, aksen putih, merah hanya untuk
   error/hapus. Semua state kosong/loading/error tersedia.
 

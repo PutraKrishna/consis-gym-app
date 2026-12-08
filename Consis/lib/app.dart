@@ -12,13 +12,20 @@ import 'state/home_controller.dart';
 import 'state/profile_controller.dart';
 import 'state/rest_timer_controller.dart';
 import 'state/session_controller.dart';
+import 'state/theme_controller.dart';
 
 class ConsisApp extends StatelessWidget {
-  const ConsisApp({super.key, this.exerciseController, this.homeController});
+  const ConsisApp({
+    super.key,
+    this.exerciseController,
+    this.homeController,
+    this.themeController,
+  });
 
   /// Injection seams for widget tests; production builds the real controllers.
   final ExerciseController? exerciseController;
   final HomeController? homeController;
+  final ThemeController? themeController;
 
   @override
   Widget build(BuildContext context) {
@@ -39,21 +46,35 @@ class ConsisApp extends StatelessWidget {
         ChangeNotifierProvider<ProfileController>(
           create: (_) => ProfileController(),
         ),
+        if (themeController != null)
+          ChangeNotifierProvider<ThemeController>.value(value: themeController!)
+        else
+          ChangeNotifierProvider<ThemeController>(
+            create: (_) => ThemeController(),
+          ),
       ],
-      child: MaterialApp(
-        title: 'Consis',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.system,
-        locale: const Locale('id', 'ID'),
-        supportedLocales: const <Locale>[Locale('id', 'ID'), Locale('en', 'US')],
-        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        home: const AppShell(),
+      child: Builder(
+        builder: (BuildContext context) {
+          final ThemeMode mode = context.watch<ThemeController>().mode;
+          return MaterialApp(
+            title: 'Consis',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: mode,
+            locale: const Locale('id', 'ID'),
+            supportedLocales: const <Locale>[
+              Locale('id', 'ID'),
+              Locale('en', 'US'),
+            ],
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: const AppShell(),
+          );
+        },
       ),
     );
   }

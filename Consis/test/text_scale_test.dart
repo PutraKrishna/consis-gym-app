@@ -11,6 +11,7 @@ import 'package:consis/services/session_repository.dart';
 import 'package:consis/state/exercise_controller.dart';
 import 'package:consis/state/home_controller.dart';
 import 'package:consis/state/profile_controller.dart';
+import 'package:consis/state/theme_controller.dart';
 import 'package:consis/state/rest_timer_controller.dart';
 import 'package:consis/state/session_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -102,6 +103,9 @@ Widget wrapApp({
         ChangeNotifierProvider<RestTimerController>.value(value: timer),
         ChangeNotifierProvider<ProfileController>.value(
           value: ProfileController(store: MemoryProfileStore()),
+        ),
+        ChangeNotifierProvider<ThemeController>(
+          create: (_) => ThemeController(store: MemoryThemeStore()),
         ),
       ],
       child: child,

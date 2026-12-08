@@ -6,7 +6,9 @@ import 'package:consis/models/workout_session.dart';
 import 'package:consis/services/exercise_repository.dart';
 import 'package:consis/services/profile_store.dart';
 import 'package:consis/services/session_repository.dart';
+import 'package:consis/services/theme_store.dart';
 import 'package:consis/services/timer_alert.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Test double for ExerciseRepository. Set [error] to make reads fail and
 /// [gate] to keep a call pending (loading-state tests).
@@ -120,5 +122,19 @@ class MemoryProfileStore implements ProfileStore {
   @override
   Future<void> save(UserProfile profile) async {
     saved = profile;
+  }
+}
+
+class MemoryThemeStore implements ThemeStore {
+  MemoryThemeStore([this.saved]);
+
+  ThemeMode? saved;
+
+  @override
+  Future<ThemeMode?> load() async => saved;
+
+  @override
+  Future<void> save(ThemeMode mode) async {
+    saved = mode;
   }
 }
