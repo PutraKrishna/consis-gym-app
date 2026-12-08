@@ -41,6 +41,10 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 9. **Timer** — tab Timer, pilih preset `60 s`, tekan play. Tunjukkan ring
    berjalan, pause/reset, lalu **Lewati** untuk memperlihatkan state
    "Istirahat selesai" + tombol "Ulangi 60 s" (bunyi + getar di perangkat).
+   Ketuk angka waktu di ring, isi `0` menit `45` detik, **Pakai & Simpan**:
+   pill `45 s` muncul dan langsung aktif. Ketuk pill itu untuk memunculkan
+   ikon close, lalu hapus — durasi kembali ke 90 s. Tutup-buka app untuk
+   menunjukkan preset custom tersimpan.
 10. **Persistensi** — tutup app sepenuhnya (recent apps → swipe), buka lagi.
     Beranda tetap menampilkan volume, PR, dan sesi terakhir. Data bertahan.
 
