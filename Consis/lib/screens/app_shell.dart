@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -35,7 +36,19 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: (dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark)
+          .copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: context.colors.bg,
+            systemNavigationBarIconBrightness: dark
+                ? Brightness.light
+                : Brightness.dark,
+          ),
+      child: Scaffold(
       body: IndexedStack(
         index: _index,
         children: <Widget>[
@@ -48,6 +61,7 @@ class _AppShellState extends State<AppShell> {
         ],
       ),
       bottomNavigationBar: _ConsisNavBar(index: _index, onSelect: _select),
+      ),
     );
   }
 }
