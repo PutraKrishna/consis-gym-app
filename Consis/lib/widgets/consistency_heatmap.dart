@@ -6,22 +6,23 @@ import '../core/dimens.dart';
 import '../core/formatters.dart';
 import '../logic/stats.dart';
 
-/// GitHub-style consistency grid: 12 week columns, Monday → Sunday rows.
-/// Intensity is monochrome (accent opacity) and based on sets per day.
+/// GitHub-style consistency grid: week columns Monday → Sunday, month labels
+/// on top, day labels on the left. Intensity stays monochrome (accent opacity)
+/// and is based on sets per day.
 class ConsistencyHeatmap extends StatelessWidget {
   const ConsistencyHeatmap({super.key, required this.data});
 
   final ConsistencyData data;
 
-  static const double _labelWidth = 24;
+  static const double _labelWidth = 34;
   static const double _gap = 3;
 
   Color _color(AppColors colors, int level) {
     return switch (level) {
       0 => colors.surfaceAlt,
-      1 => colors.accent.withValues(alpha: 0.18),
-      2 => colors.accent.withValues(alpha: 0.38),
-      3 => colors.accent.withValues(alpha: 0.62),
+      1 => colors.accent.withValues(alpha: 0.22),
+      2 => colors.accent.withValues(alpha: 0.45),
+      3 => colors.accent.withValues(alpha: 0.7),
       _ => colors.accent,
     };
   }
@@ -33,120 +34,178 @@ class ConsistencyHeatmap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
-    final List<String> weekdayLabels = <String>[
-      'S',
-      'S',
-      'R',
-      'K',
-      'J',
-      'S',
-      'M',
+    const List<String> weekdayLabels = <String>[
+      'Sen',
+      '',
+      'Rab',
+      '',
+      'Jum',
+      '',
+      '',
     ];
-    final double cell = ((MediaQuery.sizeOf(context).width -
-                AppSpacing.screen * 2 -
-                AppSpacing.card * 2 -
+
+    final Widget grid = LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double rawCell =
+            (constraints.maxWidth -
                 _labelWidth -
                 (_gap * (data.weeks - 1))) /
-            data.weeks)
-        .floorToDouble()
-        .clamp(12, 24);
+            data.weeks;
+        final double cell = rawCell.clamp(12.0, 26.0);
+        final double width =
+            _labelWidth + (cell * data.weeks) + (_gap * (data.weeks - 1));
 
-    final Widget grid = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        ClipRect(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(
-                width: _labelWidth,
-                child: Column(
-                  children: <Widget>[
-                    for (int weekday = 0; weekday < 7; weekday++)
-                      SizedBox(
-                        height: cell + _gap,
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            weekdayLabels[weekday],
-                            style: context.type.caption.copyWith(
-                              fontSize: 11,
-                              color: colors.textMuted,
-                            ),
-                          ),
+        DateTime? previousWeek;
+        final List<Widget> monthCells = <Widget>[];
+        for (int week = 0; week < data.weeks; week++) {
+          final DateTime weekDate = data.days[week * 7].date;
+          final bool showLabel =
+              previousWeek == null || previousWeek.month != weekDate.month;
+          monthCells.add(
+            SizedBox(
+              width: cell + (week == data.weeks - 1 ? 0 : _gap),
+              height: 16,
+              child: showLabel
+                  ? OverflowBox(
+                      alignment: Alignment.centerLeft,
+                      maxWidth: 48,
+                      child: Text(
+                        Formatters.monthShort(weekDate),
+                        maxLines: 1,
+                        style: context.type.caption.copyWith(
+                          fontSize: 10,
+                          color: colors.textMuted,
                         ),
                       ),
-                  ],
-                ),
+                    )
+                  : null,
+            ),
+          );
+          previousWeek = weekDate;
+        }
+
+        return SizedBox(
+          width: width,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const SizedBox(width: _labelWidth),
+                  ...monthCells,
+                ],
               ),
-              for (int week = 0; week < data.weeks; week++)
-                Padding(
-                  padding: EdgeInsets.only(
-                    right: week == data.weeks - 1 ? 0 : _gap,
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      for (int weekday = 0; weekday < 7; weekday++)
-                        _DayCell(
-                          key: Key(
-                            _key(data.days[week * 7 + weekday].date),
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(
+                    width: _labelWidth,
+                    child: Column(
+                      children: <Widget>[
+                        for (int weekday = 0; weekday < 7; weekday++)
+                          SizedBox(
+                            height: cell + _gap,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: weekdayLabels[weekday].isEmpty
+                                  ? null
+                                  : FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        weekdayLabels[weekday],
+                                        style: context.type.caption.copyWith(
+                                          fontSize: 11,
+                                          color: colors.textMuted,
+                                        ),
+                                      ),
+                                    ),
+                            ),
                           ),
-                          day: data.days[week * 7 + weekday],
-                          size: cell,
-                          color: _color(
-                            colors,
-                            data.days[week * 7 + weekday].level,
-                          ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                  for (int week = 0; week < data.weeks; week++)
+                    Padding(
+                      padding: EdgeInsets.only(
+                        right: week == data.weeks - 1 ? 0 : _gap,
+                      ),
+                      child: Column(
+                        children: <Widget>[
+                          for (int weekday = 0; weekday < 7; weekday++)
+                            _DayCell(
+                              key: Key(
+                                _key(data.days[week * 7 + weekday].date),
+                              ),
+                              day: data.days[week * 7 + weekday],
+                              size: cell,
+                              color: _color(
+                                colors,
+                                data.days[week * 7 + weekday].level,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
             ],
           ),
-        ),
+        );
+      },
+    );
+
+    final Widget body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        grid,
         const SizedBox(height: AppSpacing.sm),
         Text(
           '${data.activeDays} hari · ${data.totalSets} set',
           style: context.type.caption.copyWith(color: colors.textMuted),
         ),
-        const SizedBox(height: AppSpacing.xxs),
-        Wrap(
-          alignment: WrapAlignment.end,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 4,
-          runSpacing: 4,
-          children: <Widget>[
-            Text(
-              'Sedikit',
-              style: context.type.caption.copyWith(
-                fontSize: 11,
-                color: colors.textMuted,
-              ),
-            ),
-            for (int level = 1; level <= 4; level++)
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: _color(colors, level),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            Text(
-              'Banyak',
-              style: context.type.caption.copyWith(
-                fontSize: 11,
-                color: colors.textMuted,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xxs),
+        const SizedBox(height: 2),
         Text(
           '${Formatters.dateShort(data.start)} – ${Formatters.dateShort(data.end)}',
           style: context.type.caption.copyWith(
             fontSize: 11,
             color: colors.textMuted,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Align(
+          alignment: Alignment.centerRight,
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 4,
+            runSpacing: 4,
+            children: <Widget>[
+              Text(
+                'Sedikit',
+                style: context.type.caption.copyWith(
+                  fontSize: 11,
+                  color: colors.textMuted,
+                ),
+              ),
+              for (int level = 1; level <= 4; level++)
+                Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(
+                    color: _color(colors, level),
+                    borderRadius: BorderRadius.circular(2.5),
+                  ),
+                ),
+              Text(
+                'Banyak',
+                style: context.type.caption.copyWith(
+                  fontSize: 11,
+                  color: colors.textMuted,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -157,13 +216,18 @@ class ConsistencyHeatmap extends StatelessWidget {
       label:
           'Kalender konsistensi ${data.weeks} minggu: '
           '${data.activeDays} hari latihan, ${data.totalSets} set',
-      child: ExcludeSemantics(child: grid),
+      child: ExcludeSemantics(child: body),
     );
   }
 }
 
 class _DayCell extends StatelessWidget {
-  const _DayCell({super.key, required this.day, required this.size, required this.color});
+  const _DayCell({
+    super.key,
+    required this.day,
+    required this.size,
+    required this.color,
+  });
 
   final ConsistencyDay day;
   final double size;
@@ -182,7 +246,7 @@ class _DayCell extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(3),
+            borderRadius: BorderRadius.circular(2.5),
           ),
         ),
       ),
