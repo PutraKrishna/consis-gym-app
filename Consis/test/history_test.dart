@@ -21,11 +21,12 @@ final Exercise bench = Exercise(
   createdAt: DateTime(2026, 12, 1),
 );
 
-WorkoutSession session(int id, DateTime date, double weight, int reps) {
+WorkoutSession session(int id, DateTime date, double weight, int reps, {String? note}) {
   return WorkoutSession(
     id: id,
     exerciseId: 1,
     date: date,
+    note: note,
     createdAt: date,
     sets: <SetEntry>[
       SetEntry(
@@ -57,7 +58,7 @@ void main() {
         muscleGroup: 'Dada',
       ),
       SessionWithExercise(
-        session: session(2, DateTime(2026, 12, 8), 105, 5),
+        session: session(2, DateTime(2026, 12, 8), 105, 5, note: 'Fokus tempo lambat, RPE 8'),
         exerciseName: 'Bench Press',
         muscleGroup: 'Dada',
       ),
@@ -90,6 +91,7 @@ void main() {
     expect(find.text('Perkembangan 1RM'), findsOneWidget);
     expect(find.text('Lihat data'), findsOneWidget);
     expect(find.text('Rekor terbaru'), findsOneWidget);
+    expect(find.text('Fokus tempo lambat, RPE 8'), findsOneWidget);
     expect(find.byType(LineChart), findsOneWidget);
 
     await tester.tap(find.text('Lihat data'));

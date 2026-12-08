@@ -747,7 +747,12 @@ class _SessionTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 72),
-          padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.xxs),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.xs,
+            AppSpacing.xxs,
+            AppSpacing.xs,
+          ),
           decoration: BoxDecoration(
             border: Border.all(color: colors.border, width: AppSize.border),
             borderRadius: BorderRadius.circular(AppRadius.card),
@@ -779,6 +784,33 @@ class _SessionTile extends StatelessWidget {
                       '${Formatters.volume(performance.totalVolume)}',
                       style: context.type.caption,
                     ),
+                    if ((performance.session.note ?? '').trim().isNotEmpty) ...<Widget>[
+                      const SizedBox(height: AppSpacing.xxs),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Icon(
+                              Icons.notes,
+                              size: 13,
+                              color: colors.textMuted,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              performance.session.note!.trim(),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.type.caption.copyWith(
+                                color: colors.textMuted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
