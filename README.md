@@ -30,8 +30,8 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
   bunyi + getar saat selesai; tetap akurat setelah app di-background. Ketuk
   angka waktu di ring untuk membuat preset custom (menit + detik) yang
   tersimpan; pill custom yang aktif menampilkan ikon close untuk menghapusnya.
-  Saat countdown berjalan, ring memancarkan efek glow yang memudar ketika
-  dijeda.
+  Saat countdown berjalan, busur yang bergerak memancarkan glow tipis; seluruh
+  ring menyala saat istirahat selesai, dan glow memudar ketika dijeda.
 - **Profil** — avatar di Beranda membuka layar profil; ganti nama tampilan dan
   foto dari galeri (disalin ke dokumen app), hapus foto, nama langsung dipakai
   di sapaan "Halo, <nama>".

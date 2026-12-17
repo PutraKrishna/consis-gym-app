@@ -46,6 +46,14 @@ void main() {
     expect(find.text('Istirahat selesai'), findsOneWidget);
     expect(find.text('Ulangi 60 s'), findsOneWidget);
     expect(alert.plays, 1);
+
+    // Saat selesai seluruh ring ikut menyala.
+    await tester.pump(const Duration(milliseconds: 300));
+    final TimerRingGlow doneGlow = tester.widget<TimerRingGlow>(
+      find.byType(TimerRingGlow),
+    );
+    expect(doneGlow.intensity, greaterThan(0.9));
+    expect(doneGlow.progress, 1);
   });
 
   testWidgets('ring glow saat timer berjalan dan pudar saat dijeda', (
@@ -74,7 +82,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(timer.running, isTrue);
-    expect(glow(), greaterThan(0.9));
+    final TimerRingGlow runningGlow = tester.widget<TimerRingGlow>(
+      find.byType(TimerRingGlow),
+    );
+    expect(runningGlow.intensity, greaterThan(0.9));
+    expect(runningGlow.progress, greaterThan(0));
+    expect(runningGlow.progress, lessThan(1));
 
     await tester.tap(find.byTooltip('Jeda'));
     await tester.pump();

@@ -41,7 +41,8 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 8. **Hapus** — dari daftar sesi, `⋮` → Hapus sesi `105 × 10`. Konfirmasi.
    PR kembali ke `133,3 kg` (sesi `100 × 10`), grafik dan badge menyesuaikan.
 9. **Timer** — tab Timer, pilih preset `60 s`, tekan play. Tunjukkan ring
-   berjalan dengan efek glow di sekelilingnya (memudar saat dijeda), pause/reset, lalu **Lewati** untuk memperlihatkan state
+   berjalan dengan efek glow tipis yang mengikuti busur progress (menyala
+   penuh saat selesai, memudar saat dijeda), pause/reset, lalu **Lewati** untuk memperlihatkan state
    "Istirahat selesai" + tombol "Ulangi 60 s" (bunyi + getar di perangkat).
    Ketuk angka waktu di ring, isi `0` menit `45` detik, **Pakai & Simpan**:
    pill `45 s` muncul dan langsung aktif. Ketuk pill itu untuk memunculkan

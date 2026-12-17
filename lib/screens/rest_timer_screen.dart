@@ -82,7 +82,7 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                     TweenAnimationBuilder<double>(
                       tween: Tween<double>(
                         begin: 0,
-                        end: timer.running ? 1 : 0,
+                        end: timer.running || timer.completed ? 1 : 0,
                       ),
                       duration: MediaQuery.disableAnimationsOf(context)
                           ? Duration.zero
@@ -93,6 +93,7 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                             return TimerRingGlow(
                               color: colors.accent,
                               intensity: glow,
+                              progress: timer.progress,
                               size: AppSize.timerRing,
                             );
                           },
