@@ -116,14 +116,14 @@ void main() {
     await tester.tap(find.text('Pakai & Simpan'));
     await tester.pumpAndSettle();
 
-    expect(find.text('45 s'), findsOneWidget);
+    expect(find.text('45 d'), findsOneWidget);
     expect(find.text('00:45'), findsOneWidget);
-    expect(find.byTooltip('Hapus preset 45 s'), findsOneWidget);
+    expect(find.byTooltip('Hapus preset 45 d'), findsOneWidget);
     expect(store.saved, <int>[45]);
 
-    await tester.tap(find.byTooltip('Hapus preset 45 s'));
+    await tester.tap(find.byTooltip('Hapus preset 45 d'));
     await tester.pumpAndSettle();
-    expect(find.text('45 s'), findsNothing);
+    expect(find.text('45 d'), findsNothing);
     expect(find.text('01:30'), findsOneWidget);
     expect(store.saved, isEmpty);
   });

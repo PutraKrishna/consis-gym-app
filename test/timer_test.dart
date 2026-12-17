@@ -40,14 +40,14 @@ void main() {
     expect(find.text('Ketuk waktu untuk mengatur durasi'), findsNothing);
     expect(find.text('Bunyi + getar saat selesai'), findsNothing);
 
-    await tester.tap(find.text('60 s'));
+    await tester.tap(find.text('60 d'));
     await tester.pump();
     expect(find.text('01:00'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Lewati istirahat'));
     await tester.pump();
     expect(find.text('Istirahat selesai'), findsOneWidget);
-    expect(find.text('Ulangi 60 s'), findsOneWidget);
+    expect(find.text('Ulangi 60 d'), findsOneWidget);
     expect(alert.plays, 1);
 
     // Saat selesai seluruh ring ikut menyala.

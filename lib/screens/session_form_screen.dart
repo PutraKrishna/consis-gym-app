@@ -1006,7 +1006,7 @@ class _TimerStrip extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  'Istirahat $kDefaultRestSeconds s',
+                  'Istirahat $kDefaultRestSeconds d',
                   style: context.type.body,
                 ),
               ),

@@ -40,13 +40,13 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
    grafik ikut naik.
 8. **Hapus** — dari daftar sesi, `⋮` → Hapus sesi `105 × 10`. Konfirmasi.
    PR kembali ke `133,3 kg` (sesi `100 × 10`), grafik dan badge menyesuaikan.
-9. **Timer** — tab Timer, pilih preset `60 s`, tekan play. Tunjukkan ring
+9. **Timer** — tab Timer, pilih preset `60 d`, tekan play. Tunjukkan ring
    berjalan dengan efek glow tipis yang mengikuti busur progress (menyala
    penuh saat selesai, memudar saat dijeda), pause/reset, lalu **Lewati** untuk memperlihatkan state
-   "Istirahat selesai" + tombol "Ulangi 60 s" (bunyi + getar di perangkat).
+   "Istirahat selesai" + tombol "Ulangi 60 d" (bunyi + getar di perangkat).
    Ketuk angka waktu di ring, isi `0` menit `45` detik, **Pakai & Simpan**:
-   pill `45 s` muncul dan langsung aktif. Ketuk pill itu untuk memunculkan
-   ikon close, lalu hapus — durasi kembali ke 90 s. Tutup-buka app untuk
+   pill `45 d` muncul dan langsung aktif. Ketuk pill itu untuk memunculkan
+   ikon close, lalu hapus — durasi kembali ke 90 d. Tutup-buka app untuk
    menunjukkan preset custom tersimpan.
 10. **Persistensi** — tutup app sepenuhnya (recent apps → swipe), buka lagi.
     Beranda tetap menampilkan volume, PR, dan sesi terakhir. Data bertahan.
