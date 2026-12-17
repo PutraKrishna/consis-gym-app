@@ -36,6 +36,9 @@ void main() {
 
     expect(find.text('01:30'), findsOneWidget);
     expect(find.text('tersisa'), findsOneWidget);
+    expect(find.text('ISTIRAHAT'), findsNothing);
+    expect(find.text('Ketuk waktu untuk mengatur durasi'), findsNothing);
+    expect(find.text('Bunyi + getar saat selesai'), findsNothing);
 
     await tester.tap(find.text('60 s'));
     await tester.pump();

@@ -63,8 +63,6 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text('ISTIRAHAT', style: context.type.overline),
-            const SizedBox(height: AppSpacing.xxs),
             Text(
               widget.contextLabel ?? 'Timer Istirahat',
               style: context.type.h2,
@@ -165,13 +163,7 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'Ketuk waktu untuk mengatur durasi',
-              textAlign: TextAlign.center,
-              style: context.type.caption.copyWith(color: colors.textMuted),
-            ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: AppSpacing.xs,
@@ -236,12 +228,6 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                   timer.start();
                 },
                 child: Text('Ulangi ${timer.presetSeconds} s'),
-              )
-            else
-              Text(
-                'Bunyi + getar saat selesai',
-                textAlign: TextAlign.center,
-                style: context.type.caption.copyWith(color: colors.textMuted),
               ),
             const SizedBox(height: AppSpacing.lg),
           ],
