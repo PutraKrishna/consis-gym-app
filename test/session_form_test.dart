@@ -115,6 +115,14 @@ void main() {
     expect(find.textContaining('100 kg × 10 = 133,3 kg'), findsOneWidget);
     expect(find.text('Mengerti'), findsNothing);
 
+    // Teks hint tidak memakai titik dua atau titik koma.
+    final Text hintText = tester.widget<Text>(
+      find.textContaining('Perkiraan beban terberat'),
+    );
+    expect(hintText.data, isNot(contains(':')));
+    expect(hintText.data, isNot(contains(';')));
+    expect(hintText.data, contains('yaitu beban × (1 + repetisi/30).'));
+
     // Bubble dibungkus Material agar tidak mewarisi DefaultTextStyle fallback
     // (teks kuning bergaris bawah).
     final BuildContext bubbleContext = tester.element(
