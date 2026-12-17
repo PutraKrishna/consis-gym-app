@@ -43,7 +43,10 @@ abstract final class AppRadius {
 }
 
 abstract final class AppSize {
-  static const double border = 1;
+  /// Hairline border used by cards, inputs, chips, buttons and dividers.
+  /// Half a logical pixel stays crisp on high-DPI phones without the heavy
+  /// look of a full 1 dp stroke.
+  static const double border = 0.5;
   static const double iconStroke = 1.5;
   static const double focusRing = 2;
 

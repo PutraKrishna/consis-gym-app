@@ -298,7 +298,7 @@ class _DayCell extends StatelessWidget {
             color: color,
             borderRadius: BorderRadius.circular(2.5),
             border: day.level == 0
-                ? Border.all(color: colors.borderStrong, width: 1)
+                ? Border.all(color: colors.borderStrong, width: AppSize.border)
                 : null,
           ),
         ),
