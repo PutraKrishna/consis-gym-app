@@ -82,4 +82,39 @@ void main() {
 
     expect(find.text('Tambahkan minimal 1 set yang valid'), findsOneWidget);
   });
+
+  testWidgets('tombol tanda tanya di header 1RM membuka penjelasan 1RM', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(420, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(wrapSession());
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Apa itu 1RM?'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byTooltip('Apa itu 1RM?'),
+        matching: find.byIcon(Icons.help_outline),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byTooltip('Apa itu 1RM?'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1RM (One Repetition Maximum)'), findsNothing);
+    expect(find.textContaining('One Repetition Maximum'), findsOneWidget);
+    expect(find.text('RUMUS EPLEY'), findsOneWidget);
+    expect(find.text('beban × (1 + repetisi / 30)'), findsOneWidget);
+    expect(find.textContaining('100 kg × 10 = 133,3 kg'), findsOneWidget);
+    expect(find.text('Mengerti'), findsOneWidget);
+
+    await tester.tap(find.text('Mengerti'));
+    await tester.pumpAndSettle();
+    expect(find.text('RUMUS EPLEY'), findsNothing);
+  });
 }

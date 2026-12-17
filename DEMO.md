@@ -19,7 +19,9 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
    (bukan snackbar). Batal.
 3. **Sesi pertama** — Beranda → **Catat Latihan** → pilih Bench Press.
    Isi beban `80`, rep `5`. 1RM inline langsung `93,3 kg` dan baris
-   **Personal Record · 93,3 kg** muncul. Simpan.
+   **Personal Record · 93,3 kg** muncul. Tekan ikon **?** di sebelah tulisan
+   `1RM` untuk menunjukkan dialog penjelasan 1RM (rumus Epley + contoh) lalu
+   tutup dengan "Mengerti". Simpan.
 4. **Sesi kedua + PR** — Catat Latihan → Bench Press → beban `100`, rep `10`.
    1RM `133,3 kg`, potensi PR tampil. Simpan → snackbar
    **"PR baru: Bench Press 133,3 kg"**. Perhatikan prefill "Sama seperti
@@ -66,7 +68,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 89 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 90 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.

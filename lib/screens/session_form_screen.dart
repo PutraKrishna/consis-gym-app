@@ -455,6 +455,82 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
     if (leave == true && mounted) Navigator.of(context).pop();
   }
 
+  Future<void> _showOneRmHelp(BuildContext context) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        final AppColors colors = dialogContext.colors;
+        return AlertDialog(
+          title: Row(
+            children: <Widget>[
+              Icon(Icons.help_outline, size: 22, color: colors.textMuted),
+              const SizedBox(width: AppSpacing.xs),
+              const Expanded(child: Text('Apa itu 1RM?')),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '1RM (One Repetition Maximum) adalah perkiraan beban '
+                  'maksimal yang bisa kamu angkat untuk satu repetisi.',
+                  style: context.type.body,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceAlt,
+                    borderRadius: BorderRadius.circular(AppRadius.badge),
+                    border: Border.all(
+                      color: colors.border,
+                      width: AppSize.border,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('RUMUS EPLEY', style: context.type.overline),
+                      const SizedBox(height: AppSpacing.xxs),
+                      Text(
+                        'beban × (1 + repetisi / 30)',
+                        style: context.type.bodyStrong,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  'Contoh: 100 kg × 10 = 133,3 kg, dan 80 kg × 1 = 80,0 kg. '
+                  'Hasil dibulatkan satu desimal.',
+                  style: context.type.body,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  'Angka di kanan tiap set membantu membandingkan kekuatan '
+                  'dan mendeteksi PR. Nilainya dihitung ulang dari set, jadi '
+                  'edit atau hapus set ikut memperbarui.',
+                  style: context.type.caption.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
@@ -531,7 +607,24 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
                   child: Text('BEBAN × REP', style: context.type.overline),
                 ),
                 Text('1RM', style: context.type.overline),
-                const SizedBox(width: 44),
+                SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: IconButton(
+                    onPressed: () => _showOneRmHelp(context),
+                    tooltip: 'Apa itu 1RM?',
+                    padding: EdgeInsets.zero,
+                    iconSize: 18,
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
+                    icon: Icon(
+                      Icons.help_outline,
+                      color: colors.textMuted,
+                    ),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
