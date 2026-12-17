@@ -483,7 +483,10 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
               targetAnchor: Alignment.topRight,
               followerAnchor: Alignment.bottomRight,
               offset: const Offset(0, -8),
-              child: const _OneRmHintBubble(),
+              child: Material(
+                type: MaterialType.transparency,
+                child: const _OneRmHintBubble(),
+              ),
             ),
           ],
         );
