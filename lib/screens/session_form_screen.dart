@@ -1107,25 +1107,25 @@ class _HintBubblePainter extends CustomPainter {
           const Radius.circular(AppRadius.input),
         ),
       );
-    const double halfBase = 7.5;
-    const double tipHalf = 2.4;
-    const double tipRadiusY = 2.8;
+    const double halfBase = 6.5;
+    const double tipHalf = 1.5;
+    const double tipRadiusY = 1.8;
     final Path tail = Path()
       ..moveTo(tailCenterX - halfBase, bodyBottom - 0.5)
       ..lineTo(tailCenterX - tipHalf, size.height - tipRadiusY)
       ..cubicTo(
         tailCenterX - tipHalf,
-        size.height - 0.8,
-        tailCenterX - 1.4,
+        size.height - 0.5,
+        tailCenterX - 0.8,
         size.height,
         tailCenterX,
         size.height,
       )
       ..cubicTo(
-        tailCenterX + 1.4,
+        tailCenterX + 0.8,
         size.height,
         tailCenterX + tipHalf,
-        size.height - 0.8,
+        size.height - 0.5,
         tailCenterX + tipHalf,
         size.height - tipRadiusY,
       )
