@@ -106,6 +106,7 @@ void main() {
     await tester.tap(find.byTooltip('Mulai'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 350));
     expect(timer.running, isTrue);
     final TimerRingGlow runningGlow = tester.widget<TimerRingGlow>(
       find.byType(TimerRingGlow),

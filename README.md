@@ -37,6 +37,10 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
   di sapaan "Halo, <nama>".
 - **Tema** — toggle gelap/terang di header Beranda dengan ikon bulan/matahari
   di dalam bulatan; pilihan tersimpan dan dipakai seluruh aplikasi.
+- **Gerak & animasi** — transisi halaman fade-through 220 ms, press-scale
+  ringan saat kartu/tombol ditekan, transisi tab navbar 160 ms dengan haptic,
+  busur timer bergerak halus 250 ms, dan skeleton pulse; semuanya menghormati
+  pengaturan kurangi animasi.
 - Tema monokrom gelap (default) dan terang, aksen putih, merah hanya untuk
   error/hapus. Semua state kosong/loading/error tersedia.
 

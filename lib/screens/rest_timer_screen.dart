@@ -9,6 +9,7 @@ import '../core/dimens.dart';
 import '../core/formatters.dart';
 import '../state/rest_timer_controller.dart';
 import '../widgets/app_text_field.dart';
+import '../widgets/press_scale.dart';
 import '../widgets/timer_ring_glow.dart';
 
 /// Rest timer. Shown as the third tab, and pushed full screen from the
@@ -50,6 +51,9 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
   Widget build(BuildContext context) {
     final RestTimerController timer = context.watch<RestTimerController>();
     final AppColors colors = context.colors;
+    final Duration ringDuration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 250);
 
     final Widget content = SafeArea(
       bottom: false,
@@ -117,25 +121,56 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                                         double glow,
                                         Widget? child,
                                       ) {
-                                        return TimerRingGlow(
-                                          color: colors.accent,
-                                          intensity: glow,
-                                          progress: timer.progress,
-                                          size: AppSize.timerRing,
+                                        return TweenAnimationBuilder<double>(
+                                          tween: Tween<double>(
+                                            begin: 0,
+                                            end: timer.progress,
+                                          ),
+                                          duration: ringDuration,
+                                          curve: Curves.linear,
+                                          builder:
+                                              (
+                                                BuildContext context,
+                                                double shownProgress,
+                                                Widget? child,
+                                              ) {
+                                                return TimerRingGlow(
+                                                  color: colors.accent,
+                                                  intensity: glow,
+                                                  progress: shownProgress,
+                                                  size: AppSize.timerRing,
+                                                );
+                                              },
                                         );
                                       },
                                 ),
                                 SizedBox(
                                   width: AppSize.timerRing,
                                   height: AppSize.timerRing,
-                                  child: CircularProgressIndicator(
-                                    value: timer.progress,
-                                    strokeWidth: 10,
-                                    strokeCap: StrokeCap.round,
-                                    backgroundColor: colors.chartGrid,
-                                    color: colors.accent,
-                                    semanticsLabel: 'Sisa istirahat',
-                                    semanticsValue: '${timer.remainingSeconds}',
+                                  child: TweenAnimationBuilder<double>(
+                                    tween: Tween<double>(
+                                      begin: 0,
+                                      end: timer.progress,
+                                    ),
+                                    duration: ringDuration,
+                                    curve: Curves.linear,
+                                    builder:
+                                        (
+                                          BuildContext context,
+                                          double shownProgress,
+                                          Widget? child,
+                                        ) {
+                                          return CircularProgressIndicator(
+                                            value: shownProgress,
+                                            strokeWidth: 10,
+                                            strokeCap: StrokeCap.round,
+                                            backgroundColor: colors.chartGrid,
+                                            color: colors.accent,
+                                            semanticsLabel: 'Sisa istirahat',
+                                            semanticsValue:
+                                                '${timer.remainingSeconds}',
+                                          );
+                                        },
                                   ),
                                 ),
                                 Semantics(
@@ -316,49 +351,52 @@ class _PresetPill extends StatelessWidget {
     final Color foreground = selected ? colors.ink : colors.text;
     final bool showDelete = custom && selected && onDelete != null;
 
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: 'Istirahat $label',
-      child: Material(
-        color: selected ? colors.accent : colors.surfaceAlt,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected ? colors.accent : colors.borderInteractive,
-            width: AppSize.border,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            height: AppSize.chipHeight,
-            padding: EdgeInsets.only(
-              left: AppSpacing.sm,
-              right: showDelete ? AppSpacing.xxs : AppSpacing.sm,
+    return PressScale(
+      pressedScale: 0.94,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: 'Istirahat $label',
+        child: Material(
+          color: selected ? colors.accent : colors.surfaceAlt,
+          shape: StadiumBorder(
+            side: BorderSide(
+              color: selected ? colors.accent : colors.borderInteractive,
+              width: AppSize.border,
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  label,
-                  style: context.type.label.copyWith(color: foreground),
-                ),
-                if (showDelete) ...<Widget>[
-                  const SizedBox(width: AppSpacing.xxs),
-                  Tooltip(
-                    message: 'Hapus preset $label',
-                    child: InkResponse(
-                      onTap: onDelete,
-                      radius: 18,
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSpacing.xxs),
-                        child: Icon(Icons.close, size: 16, color: foreground),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Container(
+              height: AppSize.chipHeight,
+              padding: EdgeInsets.only(
+                left: AppSpacing.sm,
+                right: showDelete ? AppSpacing.xxs : AppSpacing.sm,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    label,
+                    style: context.type.label.copyWith(color: foreground),
+                  ),
+                  if (showDelete) ...<Widget>[
+                    const SizedBox(width: AppSpacing.xxs),
+                    Tooltip(
+                      message: 'Hapus preset $label',
+                      child: InkResponse(
+                        onTap: onDelete,
+                        radius: 18,
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.xxs),
+                          child: Icon(Icons.close, size: 16, color: foreground),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -389,31 +427,34 @@ class _RoundControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
-    return Semantics(
-      button: true,
-      label: tooltip,
-      child: Tooltip(
-        message: tooltip,
-        child: Material(
-          color: background,
-          shape: CircleBorder(
-            side: big
-                ? BorderSide.none
-                : BorderSide(
-                    color: colors.borderInteractive,
-                    width: AppSize.border,
-                  ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: Icon(
-                icon,
-                size: big ? 34 : AppSize.iconAction,
-                color: foreground,
+    return PressScale(
+      pressedScale: big ? 0.94 : 0.93,
+      child: Semantics(
+        button: true,
+        label: tooltip,
+        child: Tooltip(
+          message: tooltip,
+          child: Material(
+            color: background,
+            shape: CircleBorder(
+              side: big
+                  ? BorderSide.none
+                  : BorderSide(
+                      color: colors.borderInteractive,
+                      width: AppSize.border,
+                    ),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: SizedBox(
+                width: size,
+                height: size,
+                child: Icon(
+                  icon,
+                  size: big ? 34 : AppSize.iconAction,
+                  color: foreground,
+                ),
               ),
             ),
           ),
