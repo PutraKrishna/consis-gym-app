@@ -61,13 +61,16 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
           AppSpacing.navClearance,
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Text(
-              widget.contextLabel ?? 'Timer Istirahat',
-              style: context.type.h2,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                widget.contextLabel ?? 'Timer Istirahat',
+                style: context.type.h2,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             const SizedBox(height: AppSpacing.xxl),
             Center(
@@ -222,12 +225,15 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
             ),
             const SizedBox(height: AppSpacing.xl),
             if (timer.completed)
-              FilledButton(
-                onPressed: () {
-                  timer.reset();
-                  timer.start();
-                },
-                child: Text('Ulangi ${timer.presetSeconds} d'),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 200),
+                child: FilledButton(
+                  onPressed: () {
+                    timer.reset();
+                    timer.start();
+                  },
+                  child: Text('Ulangi ${timer.presetSeconds} d'),
+                ),
               ),
             const SizedBox(height: AppSpacing.lg),
           ],

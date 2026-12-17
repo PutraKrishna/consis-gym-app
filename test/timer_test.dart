@@ -40,6 +40,13 @@ void main() {
     expect(find.text('Ketuk waktu untuk mengatur durasi'), findsNothing);
     expect(find.text('Bunyi + getar saat selesai'), findsNothing);
 
+    // Judul tetap di kiri; ring dan kontrol di tengah.
+    expect(tester.getTopLeft(find.text('Timer Istirahat')).dx, 20);
+    expect(
+      tester.getCenter(find.byType(CircularProgressIndicator)).dx,
+      closeTo(210, 0.5),
+    );
+
     await tester.tap(find.text('60 d'));
     await tester.pump();
     expect(find.text('01:00'), findsOneWidget);
@@ -49,6 +56,12 @@ void main() {
     expect(find.text('Istirahat selesai'), findsOneWidget);
     expect(find.text('Ulangi 60 d'), findsOneWidget);
     expect(alert.plays, 1);
+    expect(
+      tester
+          .getCenter(find.widgetWithText(FilledButton, 'Ulangi 60 d'))
+          .dx,
+      closeTo(210, 0.5),
+    );
 
     // Saat selesai seluruh ring ikut menyala.
     await tester.pump(const Duration(milliseconds: 300));
