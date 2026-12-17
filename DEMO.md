@@ -41,7 +41,8 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 8. **Hapus** — dari daftar sesi, `⋮` → Hapus sesi `105 × 10`. Konfirmasi.
    PR kembali ke `133,3 kg` (sesi `100 × 10`), grafik dan badge menyesuaikan.
 9. **Timer** — tab Timer, pilih preset `60 s`, tekan play. Tunjukkan ring
-   berjalan, pause/reset, lalu **Lewati** untuk memperlihatkan state
+   berjalan dengan efek glow tipis yang mengikuti busur progress (menyala
+   penuh saat selesai, memudar saat dijeda), pause/reset, lalu **Lewati** untuk memperlihatkan state
    "Istirahat selesai" + tombol "Ulangi 60 s" (bunyi + getar di perangkat).
    Ketuk angka waktu di ring, isi `0` menit `45` detik, **Pakai & Simpan**:
    pill `45 s` muncul dan langsung aktif. Ketuk pill itu untuk memunculkan
@@ -68,7 +69,7 @@ flutter analyze   # No issues found!
 flutter test      # semua test lulus (unit + widget + text scale)
 ```
 
-- 90 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
+- 91 test: logika 1RM/PR/stats/validators, mapping model, database (FK cascade,
   CHECK, persist, transaksi), repository, widget state & validasi.
 - Uji text scale 1.3 dan tema terang pada Beranda, Gerakan, Form Sesi, Riwayat,
   dan Timer.
