@@ -95,6 +95,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byTooltip('Apa itu 1RM?'), findsOneWidget);
+    expect(find.text('Istirahat 90 d'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byTooltip('Apa itu 1RM?'),

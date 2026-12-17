@@ -171,13 +171,13 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
               children: <Widget>[
                 for (final int preset in kRestPresets)
                   _PresetPill(
-                    label: '$preset s',
+                    label: '$preset d',
                     selected: timer.presetSeconds == preset,
                     onTap: () => timer.selectPreset(preset),
                   ),
                 for (final int custom in timer.customPresets)
                   _PresetPill(
-                    label: '$custom s',
+                    label: '$custom d',
                     selected: timer.presetSeconds == custom,
                     custom: true,
                     onTap: () => timer.selectPreset(custom),
@@ -227,7 +227,7 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                   timer.reset();
                   timer.start();
                 },
-                child: Text('Ulangi ${timer.presetSeconds} s'),
+                child: Text('Ulangi ${timer.presetSeconds} d'),
               ),
             const SizedBox(height: AppSpacing.lg),
           ],
