@@ -54,6 +54,9 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
   bool _dirty = false;
   bool _prefilled = false;
   double? _bestBefore;
+  final LayerLink _oneRmLink = LayerLink();
+  OverlayEntry? _oneRmEntry;
+  bool _oneRmOpen = false;
 
   List<String> _errors = <String>[];
 
@@ -139,6 +142,9 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
 
   @override
   void dispose() {
+    final OverlayEntry? entry = _oneRmEntry;
+    _oneRmEntry = null;
+    if (entry != null) entry.remove();
     for (final _SetDraft draft in _drafts) {
       draft.dispose();
     }
@@ -455,80 +461,45 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
     if (leave == true && mounted) Navigator.of(context).pop();
   }
 
-  Future<void> _showOneRmHelp(BuildContext context) {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext dialogContext) {
-        final AppColors colors = dialogContext.colors;
-        return AlertDialog(
-          title: Row(
-            children: <Widget>[
-              Icon(Icons.help_outline, size: 22, color: colors.textMuted),
-              const SizedBox(width: AppSpacing.xs),
-              const Expanded(child: Text('Apa itu 1RM?')),
-            ],
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  '1RM (One Repetition Maximum) adalah perkiraan beban '
-                  'maksimal yang bisa kamu angkat untuk satu repetisi.',
-                  style: context.type.body,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceAlt,
-                    borderRadius: BorderRadius.circular(AppRadius.badge),
-                    border: Border.all(
-                      color: colors.border,
-                      width: AppSize.border,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text('RUMUS EPLEY', style: context.type.overline),
-                      const SizedBox(height: AppSpacing.xxs),
-                      Text(
-                        'beban × (1 + repetisi / 30)',
-                        style: context.type.bodyStrong,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  'Contoh: 100 kg × 10 = 133,3 kg, dan 80 kg × 1 = 80,0 kg. '
-                  'Hasil dibulatkan satu desimal.',
-                  style: context.type.body,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  'Angka di kanan tiap set membantu membandingkan kekuatan '
-                  'dan mendeteksi PR. Nilainya dihitung ulang dari set, jadi '
-                  'edit atau hapus set ikut memperbarui.',
-                  style: context.type.caption.copyWith(
-                    color: colors.textMuted,
-                  ),
-                ),
-              ],
+  void _toggleOneRmHelp() {
+    if (_oneRmOpen) {
+      _closeOneRmHelp();
+      return;
+    }
+    final OverlayEntry entry = OverlayEntry(
+      builder: (BuildContext overlayContext) {
+        return Stack(
+          children: <Widget>[
+            Positioned.fill(
+              child: GestureDetector(
+                key: const Key('onerm-help-barrier'),
+                behavior: HitTestBehavior.opaque,
+                onTap: _closeOneRmHelp,
+              ),
             ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Mengerti'),
+            CompositedTransformFollower(
+              link: _oneRmLink,
+              showWhenUnlinked: false,
+              targetAnchor: Alignment.topRight,
+              followerAnchor: Alignment.bottomRight,
+              offset: const Offset(0, -8),
+              child: const _OneRmHintBubble(),
             ),
           ],
         );
       },
     );
+    _oneRmEntry = entry;
+    setState(() => _oneRmOpen = true);
+    Overlay.of(context, rootOverlay: true).insert(entry);
+  }
+
+  void _closeOneRmHelp() {
+    final OverlayEntry? entry = _oneRmEntry;
+    if (entry == null) return;
+    _oneRmEntry = null;
+    entry.remove();
+    if (mounted) setState(() => _oneRmOpen = false);
   }
 
   @override
@@ -607,21 +578,40 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
                   child: Text('BEBAN × REP', style: context.type.overline),
                 ),
                 Text('1RM', style: context.type.overline),
-                SizedBox(
-                  width: 44,
-                  height: 44,
-                  child: IconButton(
-                    onPressed: () => _showOneRmHelp(context),
-                    tooltip: 'Apa itu 1RM?',
-                    padding: EdgeInsets.zero,
-                    iconSize: 18,
-                    constraints: const BoxConstraints(
-                      minWidth: 44,
-                      minHeight: 44,
-                    ),
-                    icon: Icon(
-                      Icons.help_outline,
-                      color: colors.textMuted,
+                CompositedTransformTarget(
+                  link: _oneRmLink,
+                  child: Semantics(
+                    button: true,
+                    label: 'Apa itu 1RM?',
+                    child: Tooltip(
+                      message: 'Apa itu 1RM?',
+                      child: Material(
+                        color: _oneRmOpen
+                            ? colors.accent
+                            : colors.surfaceElevated,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(AppRadius.badge),
+                          side: BorderSide(
+                            color: _oneRmOpen
+                                ? colors.accent
+                                : colors.borderInteractive,
+                            width: AppSize.border,
+                          ),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: _toggleOneRmHelp,
+                          child: SizedBox(
+                            width: 44,
+                            height: 44,
+                            child: Icon(
+                              Icons.help_outline,
+                              size: 20,
+                              color: _oneRmOpen ? colors.ink : colors.text,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -1041,5 +1031,134 @@ class _TimerStrip extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Speech-bubble hint shown above the 1RM help button. The palette is
+/// inverted (accent background, ink text) so it pops without adding colour.
+class _OneRmHintBubble extends StatelessWidget {
+  const _OneRmHintBubble();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    const double width = 286;
+    const double tailHeight = 8;
+
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label:
+          'Apa itu 1RM? Perkiraan beban terberat yang bisa kamu angkat sekali. '
+          'Consis memakai rumus Epley: beban dikali satu plus repetisi dibagi '
+          'tiga puluh.',
+      child: ExcludeSemantics(
+        child: SizedBox(
+          width: width,
+          child: CustomPaint(
+            painter: _HintBubblePainter(
+              color: colors.accent,
+              tailCenterX: width - 22,
+              tailHeight: tailHeight,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.md,
+                AppSpacing.sm + tailHeight,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Apa itu 1RM?',
+                    style: context.type.label.copyWith(
+                      color: colors.ink,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(
+                    'Perkiraan beban terberat yang bisa kamu angkat sekali. '
+                    'Consis memakai rumus Epley: beban × (1 + repetisi/30); '
+                    'misalnya 100 kg × 10 = 133,3 kg.',
+                    style: context.type.caption.copyWith(
+                      color: colors.ink.withValues(alpha: 0.78),
+                      fontSize: 12,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HintBubblePainter extends CustomPainter {
+  const _HintBubblePainter({
+    required this.color,
+    required this.tailCenterX,
+    required this.tailHeight,
+  });
+
+  final Color color;
+  final double tailCenterX;
+  final double tailHeight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double bodyBottom = size.height - tailHeight;
+    final Path bubble = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, 0, size.width, bodyBottom),
+          const Radius.circular(AppRadius.input),
+        ),
+      );
+    final Path tail = Path()
+      ..moveTo(tailCenterX - 8, bodyBottom - 0.5)
+      ..quadraticBezierTo(
+        tailCenterX - 1,
+        bodyBottom + tailHeight * 0.35,
+        tailCenterX - 2.5,
+        bodyBottom + tailHeight - 0.5,
+      )
+      ..quadraticBezierTo(
+        tailCenterX,
+        bodyBottom + tailHeight + 0.5,
+        tailCenterX + 2.5,
+        bodyBottom + tailHeight - 0.5,
+      )
+      ..quadraticBezierTo(
+        tailCenterX + 1,
+        bodyBottom + tailHeight * 0.35,
+        tailCenterX + 8,
+        bodyBottom - 0.5,
+      )
+      ..close();
+    final Path shape = Path.combine(PathOperation.union, bubble, tail);
+
+    canvas.drawShadow(shape, const Color(0xCC000000), 10, true);
+    canvas.drawPath(
+      shape,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _HintBubblePainter oldDelegate) {
+    return oldDelegate.color != color ||
+        oldDelegate.tailCenterX != tailCenterX ||
+        oldDelegate.tailHeight != tailHeight;
   }
 }

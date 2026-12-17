@@ -21,7 +21,8 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
 - **Catat/Edit Sesi** — tanggal, pemilih gerakan, set dinamis dengan input
   beban/repetisi **inline tanpa border**, 1RM `133,3 kg` di kanan, penanda PR,
   potensi PR, catatan, ringkasan volume, dan tombol **?** di header 1RM yang
-  membuka penjelasan 1RM (rumus Epley + contoh).
+  membuka bubble petunjuk singkat (rumus Epley + contoh); tap di luar untuk
+  menutup.
 - **Riwayat** — 1RM terbaik, grafik fl_chart dengan sumbu Y kg + label titik
   terakhir, filter 1B/3B/1T/Semua, tabel "Lihat data", timeline rekor, daftar
   sesi dengan edit/hapus.
