@@ -117,7 +117,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: colors.surface,
-                              width: AppSize.focusRing,
+                              width: AppSize.border,
                             ),
                           ),
                           child: Icon(

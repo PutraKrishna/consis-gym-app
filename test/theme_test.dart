@@ -31,8 +31,8 @@ void main() {
       expect(dark.accent, isNot(dark.danger));
     });
 
-    test('border 1 px, focus ring 2 px, ikon 1,5 px', () {
-      expect(AppSize.border, 1);
+    test('border hairline 0,5 dp, focus ring 2 px, ikon 1,5 px', () {
+      expect(AppSize.border, 0.5);
       expect(AppSize.focusRing, 2);
       expect(AppSize.iconStroke, 1.5);
     });
