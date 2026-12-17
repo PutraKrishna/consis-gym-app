@@ -18,6 +18,7 @@ import '../widgets/error_state.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/consistency_heatmap.dart';
 import '../widgets/pr_badge.dart';
+import '../widgets/press_scale.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/section_header.dart';
 import '../widgets/skeleton.dart';
@@ -144,23 +145,32 @@ class _HomeScreenState extends State<HomeScreen> {
                     : _seed,
               ),
               const SizedBox(height: AppSpacing.cardGap),
-              _CatatCard(onTap: _openSession),
+              PressScale(
+                pressedScale: 0.985,
+                child: _CatatCard(onTap: _openSession),
+              ),
               const SizedBox(height: AppSpacing.cardGap),
               Row(
                 children: <Widget>[
                   Expanded(
-                    child: _QuickAction(
-                      icon: Icons.fitness_center,
-                      label: 'Gerakan',
-                      onTap: widget.onOpenExercises,
+                    child: PressScale(
+                      pressedScale: 0.97,
+                      child: _QuickAction(
+                        icon: Icons.fitness_center,
+                        label: 'Gerakan',
+                        onTap: widget.onOpenExercises,
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.cardGap),
                   Expanded(
-                    child: _QuickAction(
-                      icon: Icons.timer_outlined,
-                      label: 'Timer',
-                      onTap: widget.onOpenTimer,
+                    child: PressScale(
+                      pressedScale: 0.97,
+                      child: _QuickAction(
+                        icon: Icons.timer_outlined,
+                        label: 'Timer',
+                        onTap: widget.onOpenTimer,
+                      ),
                     ),
                   ),
                 ],
@@ -182,7 +192,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   actionLabel: 'Lihat',
                   onAction: () => _openPr(data),
                 ),
-                _PrCard(pr: data.latestPr!, onTap: () => _openPr(data)),
+                PressScale(
+                  pressedScale: 0.98,
+                  child: _PrCard(
+                    pr: data.latestPr!,
+                    onTap: () => _openPr(data),
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.section),
               ],
               SectionHeader(
@@ -201,9 +217,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 for (final RecentSessionSummary session in data.recentSessions)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: _RecentTile(
-                      session: session,
-                      onTap: () => _openRecent(session),
+                    child: PressScale(
+                      pressedScale: 0.98,
+                      child: _RecentTile(
+                        session: session,
+                        onTap: () => _openRecent(session),
+                      ),
                     ),
                   ),
             ],

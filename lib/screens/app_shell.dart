@@ -26,6 +26,7 @@ class _AppShellState extends State<AppShell> {
 
   void _select(int index) {
     if (index == _index) return;
+    HapticFeedback.selectionClick();
     setState(() => _index = index);
     if (index == 0) {
       context.read<HomeController>().load();
@@ -128,6 +129,9 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
+    final Duration duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : AppDurations.fast;
     final Color foreground = selected ? colors.accent : colors.textMuted;
     return Semantics(
       button: true,
@@ -139,29 +143,40 @@ class _NavItem extends StatelessWidget {
         containedInkWell: true,
         child: SizedBox(
           height: AppSize.navbarHeight,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, size: 22, color: foreground),
-              const SizedBox(height: AppSpacing.xxs),
-              Text(
-                label,
-                style: context.type.caption.copyWith(
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w600,
-                  color: foreground,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxs),
-              Container(
-                width: 24,
-                height: 2,
-                decoration: BoxDecoration(
-                  color: selected ? colors.accent : Colors.transparent,
-                  borderRadius: BorderRadius.circular(1),
-                ),
-              ),
-            ],
+          child: TweenAnimationBuilder<Color?>(
+            tween: ColorTween(end: foreground),
+            duration: duration,
+            curve: Curves.easeOut,
+            builder: (BuildContext context, Color? animated, Widget? child) {
+              final Color tone = animated ?? foreground;
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(icon, size: 22, color: tone),
+                  const SizedBox(height: AppSpacing.xxs),
+                  AnimatedDefaultTextStyle(
+                    duration: duration,
+                    style: context.type.caption.copyWith(
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w600,
+                      color: tone,
+                    ),
+                    child: Text(label),
+                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  AnimatedContainer(
+                    duration: duration,
+                    curve: Curves.easeOut,
+                    width: selected ? 24 : 8,
+                    height: 2,
+                    decoration: BoxDecoration(
+                      color: selected ? colors.accent : Colors.transparent,
+                      borderRadius: BorderRadius.circular(1),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

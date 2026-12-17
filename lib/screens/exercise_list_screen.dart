@@ -12,6 +12,7 @@ import '../widgets/app_text_field.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_state.dart';
 import '../widgets/exercise_tile.dart';
+import '../widgets/press_scale.dart';
 import '../widgets/skeleton.dart';
 import 'exercise_form_screen.dart';
 import 'exercise_history_screen.dart';
@@ -343,13 +344,16 @@ class _Body extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
       itemBuilder: (BuildContext context, int index) {
         final ExerciseSummary summary = visible[index];
-        return ExerciseTile(
-          summary: summary,
-          onTap: () => AppRouter.push<void>(
-            context,
-            ExerciseHistoryScreen(exercise: summary.exercise),
+        return PressScale(
+          pressedScale: 0.98,
+          child: ExerciseTile(
+            summary: summary,
+            onTap: () => AppRouter.push<void>(
+              context,
+              ExerciseHistoryScreen(exercise: summary.exercise),
+            ),
+            onMenu: () => onMenu(summary),
           ),
-          onMenu: () => onMenu(summary),
         );
       },
     );
