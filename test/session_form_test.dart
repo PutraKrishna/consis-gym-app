@@ -115,6 +115,16 @@ void main() {
     expect(find.textContaining('100 kg × 10 = 133,3 kg'), findsOneWidget);
     expect(find.text('Mengerti'), findsNothing);
 
+    // Bubble dibungkus Material agar tidak mewarisi DefaultTextStyle fallback
+    // (teks kuning bergaris bawah).
+    final BuildContext bubbleContext = tester.element(
+      find.text('Apa itu 1RM?'),
+    );
+    expect(
+      DefaultTextStyle.of(bubbleContext).style.decoration,
+      isNot(TextDecoration.underline),
+    );
+
     // Menekan di luar bubble menutup petunjuk.
     await tester.tapAt(const Offset(20, 20));
     await tester.pumpAndSettle();
