@@ -9,6 +9,7 @@ import '../core/dimens.dart';
 import '../core/formatters.dart';
 import '../state/rest_timer_controller.dart';
 import '../widgets/app_text_field.dart';
+import '../widgets/timer_ring_glow.dart';
 
 /// Rest timer. Shown as the third tab, and pushed full screen from the
 /// session form with a back button.
@@ -78,6 +79,24 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                 child: Stack(
                   alignment: Alignment.center,
                   children: <Widget>[
+                    TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: 0,
+                        end: timer.running ? 1 : 0,
+                      ),
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : AppDurations.fast,
+                      curve: Curves.easeOut,
+                      builder:
+                          (BuildContext context, double glow, Widget? child) {
+                            return TimerRingGlow(
+                              color: colors.accent,
+                              intensity: glow,
+                              size: AppSize.timerRing,
+                            );
+                          },
+                    ),
                     SizedBox(
                       width: AppSize.timerRing,
                       height: AppSize.timerRing,

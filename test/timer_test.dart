@@ -1,6 +1,7 @@
 import 'package:consis/core/app_theme.dart';
 import 'package:consis/screens/rest_timer_screen.dart';
 import 'package:consis/state/rest_timer_controller.dart';
+import 'package:consis/widgets/timer_ring_glow.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -45,5 +46,40 @@ void main() {
     expect(find.text('Istirahat selesai'), findsOneWidget);
     expect(find.text('Ulangi 60 s'), findsOneWidget);
     expect(alert.plays, 1);
+  });
+
+  testWidgets('ring glow saat timer berjalan dan pudar saat dijeda', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(420, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final RestTimerController timer = RestTimerController(
+      alert: FakeTimerAlert(),
+    );
+    addTearDown(timer.dispose);
+
+    await tester.pumpWidget(wrapTimer(timer));
+    await tester.pump();
+
+    double glow() => tester
+        .widget<TimerRingGlow>(find.byType(TimerRingGlow))
+        .intensity;
+
+    expect(glow(), 0);
+
+    await tester.tap(find.byTooltip('Mulai'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(timer.running, isTrue);
+    expect(glow(), greaterThan(0.9));
+
+    await tester.tap(find.byTooltip('Jeda'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(timer.running, isFalse);
+    expect(glow(), lessThan(0.1));
   });
 }
