@@ -47,6 +47,15 @@ void main() {
       closeTo(210, 0.5),
     );
 
+    // Konten selain judul juga terpusat secara vertikal di sisa layar.
+    final double topGap =
+        tester.getTopLeft(find.byType(CircularProgressIndicator)).dy -
+        tester.getBottomLeft(find.text('Timer Istirahat')).dy;
+    final double bottomGap =
+        1200 - tester.getBottomLeft(find.byTooltip('Mulai')).dy;
+    expect(topGap, greaterThan(100));
+    expect((topGap - bottomGap).abs(), lessThan(30));
+
     await tester.tap(find.text('60 d'));
     await tester.pump();
     expect(find.text('01:00'), findsOneWidget);

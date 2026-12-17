@@ -53,17 +53,17 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
 
     final Widget content = SafeArea(
       bottom: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.md,
-          AppSpacing.screen,
-          AppSpacing.navClearance,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Align(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screen,
+              AppSpacing.md,
+              AppSpacing.screen,
+              0,
+            ),
+            child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
                 widget.contextLabel ?? 'Timer Istirahat',
@@ -72,172 +72,215 @@ class _RestTimerScreenState extends State<RestTimerScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            const SizedBox(height: AppSpacing.xxl),
-            Center(
-              child: SizedBox(
-                width: AppSize.timerRing,
-                height: AppSize.timerRing,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: <Widget>[
-                    TweenAnimationBuilder<double>(
-                      tween: Tween<double>(
-                        begin: 0,
-                        end: timer.running || timer.completed ? 1 : 0,
-                      ),
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : AppDurations.fast,
-                      curve: Curves.easeOut,
-                      builder:
-                          (BuildContext context, double glow, Widget? child) {
-                            return TimerRingGlow(
-                              color: colors.accent,
-                              intensity: glow,
-                              progress: timer.progress,
-                              size: AppSize.timerRing,
-                            );
-                          },
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.screen,
+                    AppSpacing.xl,
+                    AppSpacing.screen,
+                    AppSpacing.xl,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: (constraints.maxHeight - AppSpacing.xl * 2)
+                          .clamp(0.0, double.infinity),
                     ),
-                    SizedBox(
-                      width: AppSize.timerRing,
-                      height: AppSize.timerRing,
-                      child: CircularProgressIndicator(
-                        value: timer.progress,
-                        strokeWidth: 10,
-                        strokeCap: StrokeCap.round,
-                        backgroundColor: colors.chartGrid,
-                        color: colors.accent,
-                        semanticsLabel: 'Sisa istirahat',
-                        semanticsValue: '${timer.remainingSeconds}',
-                      ),
-                    ),
-                    Semantics(
-                      button: true,
-                      label: 'Atur waktu istirahat',
-                      child: InkResponse(
-                        onTap: () => _openCustomPicker(timer),
-                        radius: AppSize.timerRing / 2,
-                        containedInkWell: true,
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.xxl),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  Formatters.clock(timer.remainingSeconds),
-                                  style: context.type.timer,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        Center(
+                          child: SizedBox(
+                            width: AppSize.timerRing,
+                            height: AppSize.timerRing,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: <Widget>[
+                                TweenAnimationBuilder<double>(
+                                  tween: Tween<double>(
+                                    begin: 0,
+                                    end: timer.running || timer.completed
+                                        ? 1
+                                        : 0,
+                                  ),
+                                  duration:
+                                      MediaQuery.disableAnimationsOf(context)
+                                      ? Duration.zero
+                                      : AppDurations.fast,
+                                  curve: Curves.easeOut,
+                                  builder:
+                                      (
+                                        BuildContext context,
+                                        double glow,
+                                        Widget? child,
+                                      ) {
+                                        return TimerRingGlow(
+                                          color: colors.accent,
+                                          intensity: glow,
+                                          progress: timer.progress,
+                                          size: AppSize.timerRing,
+                                        );
+                                      },
                                 ),
-                              ),
-                              const SizedBox(height: AppSpacing.xxs),
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: <Widget>[
-                                    Text(
-                                      timer.completed
-                                          ? 'Istirahat selesai'
-                                          : 'tersisa',
-                                      style: context.type.caption.copyWith(
-                                        color: timer.completed
-                                            ? colors.accent
-                                            : colors.textMuted,
-                                        fontWeight: FontWeight.w600,
+                                SizedBox(
+                                  width: AppSize.timerRing,
+                                  height: AppSize.timerRing,
+                                  child: CircularProgressIndicator(
+                                    value: timer.progress,
+                                    strokeWidth: 10,
+                                    strokeCap: StrokeCap.round,
+                                    backgroundColor: colors.chartGrid,
+                                    color: colors.accent,
+                                    semanticsLabel: 'Sisa istirahat',
+                                    semanticsValue: '${timer.remainingSeconds}',
+                                  ),
+                                ),
+                                Semantics(
+                                  button: true,
+                                  label: 'Atur waktu istirahat',
+                                  child: InkResponse(
+                                    onTap: () => _openCustomPicker(timer),
+                                    radius: AppSize.timerRing / 2,
+                                    containedInkWell: true,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(
+                                        AppSpacing.xxl,
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: <Widget>[
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Text(
+                                              Formatters.clock(
+                                                timer.remainingSeconds,
+                                              ),
+                                              style: context.type.timer,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: AppSpacing.xxs,
+                                          ),
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: <Widget>[
+                                                Text(
+                                                  timer.completed
+                                                      ? 'Istirahat selesai'
+                                                      : 'tersisa',
+                                                  style: context.type.caption
+                                                      .copyWith(
+                                                        color: timer.completed
+                                                            ? colors.accent
+                                                            : colors.textMuted,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                ),
+                                                const SizedBox(
+                                                  width: AppSpacing.xxs,
+                                                ),
+                                                Icon(
+                                                  Icons.edit_outlined,
+                                                  size: 13,
+                                                  color: colors.textMuted,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    const SizedBox(width: AppSpacing.xxs),
-                                    Icon(
-                                      Icons.edit_outlined,
-                                      size: 13,
-                                      color: colors.textMuted,
-                                    ),
-                                  ],
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
-                      ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: AppSpacing.xs,
+                          runSpacing: AppSpacing.xs,
+                          children: <Widget>[
+                            for (final int preset in kRestPresets)
+                              _PresetPill(
+                                label: '$preset d',
+                                selected: timer.presetSeconds == preset,
+                                onTap: () => timer.selectPreset(preset),
+                              ),
+                            for (final int custom in timer.customPresets)
+                              _PresetPill(
+                                label: '$custom d',
+                                selected: timer.presetSeconds == custom,
+                                custom: true,
+                                onTap: () => timer.selectPreset(custom),
+                                onDelete: () {
+                                  timer.removeCustomPreset(custom);
+                                },
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            _RoundControl(
+                              icon: Icons.refresh,
+                              tooltip: 'Reset timer',
+                              size: 44,
+                              background: colors.surface,
+                              foreground: colors.text,
+                              onTap: timer.reset,
+                            ),
+                            const SizedBox(width: AppSpacing.xl),
+                            _RoundControl(
+                              icon: timer.running
+                                  ? Icons.pause
+                                  : Icons.play_arrow,
+                              tooltip: timer.running ? 'Jeda' : 'Mulai',
+                              size: 72,
+                              background: colors.accent,
+                              foreground: colors.ink,
+                              onTap: timer.toggle,
+                              big: true,
+                            ),
+                            const SizedBox(width: AppSpacing.xl),
+                            _RoundControl(
+                              icon: Icons.skip_next,
+                              tooltip: 'Lewati istirahat',
+                              size: 44,
+                              background: colors.surface,
+                              foreground: colors.text,
+                              onTap: timer.skip,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        if (timer.completed)
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minWidth: 200),
+                            child: FilledButton(
+                              onPressed: () {
+                                timer.reset();
+                                timer.start();
+                              },
+                              child: Text('Ulangi ${timer.presetSeconds} d'),
+                            ),
+                          ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xs,
-              children: <Widget>[
-                for (final int preset in kRestPresets)
-                  _PresetPill(
-                    label: '$preset d',
-                    selected: timer.presetSeconds == preset,
-                    onTap: () => timer.selectPreset(preset),
                   ),
-                for (final int custom in timer.customPresets)
-                  _PresetPill(
-                    label: '$custom d',
-                    selected: timer.presetSeconds == custom,
-                    custom: true,
-                    onTap: () => timer.selectPreset(custom),
-                    onDelete: () {
-                      timer.removeCustomPreset(custom);
-                    },
-                  ),
-              ],
+                );
+              },
             ),
-            const SizedBox(height: AppSpacing.xl),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                _RoundControl(
-                  icon: Icons.refresh,
-                  tooltip: 'Reset timer',
-                  size: 44,
-                  background: colors.surface,
-                  foreground: colors.text,
-                  onTap: timer.reset,
-                ),
-                const SizedBox(width: AppSpacing.xl),
-                _RoundControl(
-                  icon: timer.running ? Icons.pause : Icons.play_arrow,
-                  tooltip: timer.running ? 'Jeda' : 'Mulai',
-                  size: 72,
-                  background: colors.accent,
-                  foreground: colors.ink,
-                  onTap: timer.toggle,
-                  big: true,
-                ),
-                const SizedBox(width: AppSpacing.xl),
-                _RoundControl(
-                  icon: Icons.skip_next,
-                  tooltip: 'Lewati istirahat',
-                  size: 44,
-                  background: colors.surface,
-                  foreground: colors.text,
-                  onTap: timer.skip,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            if (timer.completed)
-              ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 200),
-                child: FilledButton(
-                  onPressed: () {
-                    timer.reset();
-                    timer.start();
-                  },
-                  child: Text('Ulangi ${timer.presetSeconds} d'),
-                ),
-              ),
-            const SizedBox(height: AppSpacing.lg),
-          ],
-        ),
+          ),
+        ],
       ),
     );
 
@@ -310,11 +353,7 @@ class _PresetPill extends StatelessWidget {
                       radius: 18,
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.xxs),
-                        child: Icon(
-                          Icons.close,
-                          size: 16,
-                          color: foreground,
-                        ),
+                        child: Icon(Icons.close, size: 16, color: foreground),
                       ),
                     ),
                   ),
