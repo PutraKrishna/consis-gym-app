@@ -583,39 +583,21 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
                 Text('1RM', style: context.type.overline),
                 CompositedTransformTarget(
                   link: _oneRmLink,
-                  child: Semantics(
-                    button: true,
-                    label: 'Apa itu 1RM?',
-                    child: Tooltip(
-                      message: 'Apa itu 1RM?',
-                      child: Material(
-                        color: _oneRmOpen
-                            ? colors.accent
-                            : colors.surfaceElevated,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppRadius.badge),
-                          side: BorderSide(
-                            color: _oneRmOpen
-                                ? colors.accent
-                                : colors.borderInteractive,
-                            width: AppSize.border,
-                          ),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: _toggleOneRmHelp,
-                          child: SizedBox(
-                            width: 44,
-                            height: 44,
-                            child: Icon(
-                              Icons.help_outline,
-                              size: 20,
-                              color: _oneRmOpen ? colors.ink : colors.text,
-                            ),
-                          ),
-                        ),
-                      ),
+                  child: IconButton(
+                    onPressed: _toggleOneRmHelp,
+                    tooltip: 'Apa itu 1RM?',
+                    padding: EdgeInsets.zero,
+                    iconSize: 20,
+                    style: IconButton.styleFrom(
+                      foregroundColor: _oneRmOpen
+                          ? colors.accent
+                          : colors.text,
+                      minimumSize: const Size(44, 44),
+                      maximumSize: const Size(44, 44),
+                      padding: EdgeInsets.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
+                    icon: const Icon(Icons.help_outline),
                   ),
                 ),
               ],
@@ -1046,15 +1028,15 @@ class _OneRmHintBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
     const double width = 286;
-    const double tailHeight = 8;
+    const double tailHeight = 10;
 
     return Semantics(
       container: true,
       liveRegion: true,
       label:
           'Apa itu 1RM? Perkiraan beban terberat yang bisa kamu angkat sekali. '
-          'Consis memakai rumus Epley: beban dikali satu plus repetisi dibagi '
-          'tiga puluh.',
+          'Consis memakai rumus Epley, yaitu beban dikali satu plus repetisi '
+          'dibagi tiga puluh. Misalnya 100 kg kali 10 sama dengan 133,3 kg.',
       child: ExcludeSemantics(
         child: SizedBox(
           width: width,
@@ -1086,8 +1068,8 @@ class _OneRmHintBubble extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xxs),
                   Text(
                     'Perkiraan beban terberat yang bisa kamu angkat sekali. '
-                    'Consis memakai rumus Epley: beban × (1 + repetisi/30); '
-                    'misalnya 100 kg × 10 = 133,3 kg.',
+                    'Consis memakai rumus Epley, yaitu beban × '
+                    '(1 + repetisi/30). Misalnya 100 kg × 10 = 133,3 kg.',
                     style: context.type.caption.copyWith(
                       color: colors.ink.withValues(alpha: 0.78),
                       fontSize: 12,
@@ -1126,23 +1108,33 @@ class _HintBubblePainter extends CustomPainter {
         ),
       );
     final Path tail = Path()
-      ..moveTo(tailCenterX - 8, bodyBottom - 0.5)
+      ..moveTo(tailCenterX - 9, bodyBottom - 0.5)
       ..quadraticBezierTo(
-        tailCenterX - 1,
+        tailCenterX - 3,
         bodyBottom + tailHeight * 0.35,
-        tailCenterX - 2.5,
-        bodyBottom + tailHeight - 0.5,
+        tailCenterX - 4.2,
+        size.height - 4.5,
       )
-      ..quadraticBezierTo(
+      ..cubicTo(
+        tailCenterX - 4.2,
+        size.height - 1.2,
+        tailCenterX - 2.2,
+        size.height,
         tailCenterX,
-        bodyBottom + tailHeight + 0.5,
-        tailCenterX + 2.5,
-        bodyBottom + tailHeight - 0.5,
+        size.height,
+      )
+      ..cubicTo(
+        tailCenterX + 2.2,
+        size.height,
+        tailCenterX + 4.2,
+        size.height - 1.2,
+        tailCenterX + 4.2,
+        size.height - 4.5,
       )
       ..quadraticBezierTo(
-        tailCenterX + 1,
+        tailCenterX + 3,
         bodyBottom + tailHeight * 0.35,
-        tailCenterX + 8,
+        tailCenterX + 9,
         bodyBottom - 0.5,
       )
       ..close();
