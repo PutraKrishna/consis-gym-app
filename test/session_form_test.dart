@@ -106,15 +106,23 @@ void main() {
     await tester.tap(find.byTooltip('Apa itu 1RM?'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1RM (One Repetition Maximum)'), findsNothing);
-    expect(find.textContaining('One Repetition Maximum'), findsOneWidget);
-    expect(find.text('RUMUS EPLEY'), findsOneWidget);
-    expect(find.text('beban × (1 + repetisi / 30)'), findsOneWidget);
+    expect(find.text('Apa itu 1RM?'), findsOneWidget);
+    expect(
+      find.textContaining('Perkiraan beban terberat yang bisa kamu angkat sekali.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('beban × (1 + repetisi/30)'), findsOneWidget);
     expect(find.textContaining('100 kg × 10 = 133,3 kg'), findsOneWidget);
-    expect(find.text('Mengerti'), findsOneWidget);
+    expect(find.text('Mengerti'), findsNothing);
 
-    await tester.tap(find.text('Mengerti'));
+    // Menekan di luar bubble menutup petunjuk.
+    await tester.tapAt(const Offset(20, 20));
     await tester.pumpAndSettle();
-    expect(find.text('RUMUS EPLEY'), findsNothing);
+    expect(find.text('Apa itu 1RM?'), findsNothing);
+
+    // Tombol bisa dipakai lagi setelah ditutup.
+    await tester.tap(find.byTooltip('Apa itu 1RM?'));
+    await tester.pumpAndSettle();
+    expect(find.text('Apa itu 1RM?'), findsOneWidget);
   });
 }

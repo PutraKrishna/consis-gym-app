@@ -20,8 +20,8 @@ Durasi ±6 menit. Semua data lokal; tidak perlu internet.
 3. **Sesi pertama** — Beranda → **Catat Latihan** → pilih Bench Press.
    Isi beban `80`, rep `5`. 1RM inline langsung `93,3 kg` dan baris
    **Personal Record · 93,3 kg** muncul. Tekan ikon **?** di sebelah tulisan
-   `1RM` untuk menunjukkan dialog penjelasan 1RM (rumus Epley + contoh) lalu
-   tutup dengan "Mengerti". Simpan.
+   `1RM` untuk memunculkan bubble petunjuk 1RM (rumus Epley + contoh); tap di
+   luar bubble untuk menutupnya. Simpan.
 4. **Sesi kedua + PR** — Catat Latihan → Bench Press → beban `100`, rep `10`.
    1RM `133,3 kg`, potensi PR tampil. Simpan → snackbar
    **"PR baru: Bench Press 133,3 kg"**. Perhatikan prefill "Sama seperti
