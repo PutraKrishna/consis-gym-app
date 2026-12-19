@@ -1,6 +1,7 @@
 import 'package:consis/models/date_only.dart';
 import 'package:consis/models/exercise.dart';
 import 'package:consis/models/set_entry.dart';
+import 'package:consis/models/user_profile.dart';
 import 'package:consis/models/workout_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -61,6 +62,17 @@ void main() {
 
       expect(session.volume, 1000);
       expect(session.copyWith(sets: const <SetEntry>[]).volume, 0);
+    });
+
+    test('UserProfile round-trip mempertahankan nama dan foto', () {
+      const UserProfile profile = UserProfile(
+        name: 'Putra Krishna',
+        photoPath: '/data/user/0/app/files/avatar.jpg',
+      );
+      final UserProfile decoded = UserProfile.fromMap(profile.toMap());
+      expect(decoded.name, profile.name);
+      expect(decoded.photoPath, profile.photoPath);
+      expect(UserProfile.fromMap(const <String, Object?>{}).photoPath, isNull);
     });
 
     test('date_only memformat dan mem-parse tanpa menggeser hari', () {
