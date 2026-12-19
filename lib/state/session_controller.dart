@@ -4,6 +4,7 @@ import '../core/async_state.dart';
 import '../logic/one_rep_max.dart';
 import '../logic/personal_record.dart';
 import '../logic/stats.dart';
+import '../models/date_only.dart';
 import '../models/exercise.dart';
 import '../models/set_entry.dart';
 import '../models/workout_session.dart';
@@ -94,27 +95,36 @@ class SessionController extends ChangeNotifier {
     }
   }
 
-  /// Saves a session and reports whether it raised the exercise's all-time
-  /// best. PRs are recomputed from raw sets before and after the write.
+  /// Saves a session and reports whether it contains a PR in chronological
+  /// order. PRs are recomputed from raw sets before and after the write.
   Future<SessionSaveResult> save(WorkoutSession session) async {
-    final double? before = await _bestFor(
-      session.exerciseId,
-      excludeSessionId: session.id,
-    );
+    SessionPerformance? savedPerf;
+    if (session.sets.isNotEmpty) {
+      final List<WorkoutSession> existing = await _repository.getForExercise(
+        session.exerciseId,
+      );
+      final List<WorkoutSession> combined = <WorkoutSession>[
+        for (final WorkoutSession item in existing)
+          if (session.id == null || item.id != session.id) item,
+        session,
+      ];
+      for (final SessionPerformance performance in analyzeSessions(combined)) {
+        if (identical(performance.session, session)) {
+          savedPerf = performance;
+          break;
+        }
+      }
+    }
 
     await _repository.save(session);
-
-    final double? after = await _bestFor(session.exerciseId);
-    final bool improved =
-        after != null && (before == null || isPersonalRecord(after, before));
 
     if (_loadedExerciseId == session.exerciseId) {
       await reload();
     }
 
     return SessionSaveResult(
-      prImproved: improved,
-      bestOneRepMax: after,
+      prImproved: savedPerf?.hasPr ?? false,
+      bestOneRepMax: savedPerf?.best1RM ?? await _bestFor(session.exerciseId),
       exerciseId: session.exerciseId,
     );
   }
@@ -134,6 +144,39 @@ class SessionController extends ChangeNotifier {
   /// user types. Excludes the session being edited.
   Future<double?> bestExcluding(int exerciseId, int? excludeSessionId) =>
       _bestFor(exerciseId, excludeSessionId: excludeSessionId);
+
+  /// Highest 1RM from sessions that come before a session dated [date] and
+  /// created at [createdAt] (defaults to now), in the same date → created_at
+  /// order used by history. Excludes [excludeSessionId] when editing.
+  Future<double?> bestBeforeSession({
+    required int exerciseId,
+    required DateTime date,
+    DateTime? createdAt,
+    int? excludeSessionId,
+  }) async {
+    final List<WorkoutSession> sessions = await _repository.getForExercise(
+      exerciseId,
+    );
+    final DateTime targetDate = dateOnly(date);
+    final DateTime targetCreatedAt = createdAt ?? DateTime.now();
+    double? best;
+    for (final WorkoutSession session in sessions) {
+      if (excludeSessionId != null && session.id == excludeSessionId) {
+        continue;
+      }
+      final DateTime sessionDate = dateOnly(session.date);
+      final int byDate = sessionDate.compareTo(targetDate);
+      if (byDate > 0) continue;
+      if (byDate == 0 && !session.createdAt.isBefore(targetCreatedAt)) {
+        continue;
+      }
+      for (final SetEntry set in session.sets) {
+        final double rm = set.oneRepMax;
+        if (best == null || rm > best) best = rm;
+      }
+    }
+    return best;
+  }
 
   /// Highest 1RM already recorded, optionally excluding the session being
   /// edited so its own sets are not compared against themselves.
@@ -157,17 +200,24 @@ class SessionController extends ChangeNotifier {
     return best;
   }
 
-  /// Whether [sets] would beat the current record. [excludeSessionId] is set
-  /// when editing. Returns the value to show in the potential-PR strip.
+  /// Whether [sets] would beat the current record in chronological order when
+  /// [date] is supplied, otherwise the all-time record. Returns the value to
+  /// show in the potential-PR strip.
   Future<double?> potentialPrValue(
     int exerciseId,
     Iterable<SetEntry> sets, {
     int? excludeSessionId,
+    DateTime? date,
+    DateTime? createdAt,
   }) async {
-    final double? best = await _bestFor(
-      exerciseId,
-      excludeSessionId: excludeSessionId,
-    );
+    final double? best = date == null
+        ? await _bestFor(exerciseId, excludeSessionId: excludeSessionId)
+        : await bestBeforeSession(
+            exerciseId: exerciseId,
+            date: date,
+            createdAt: createdAt,
+            excludeSessionId: excludeSessionId,
+          );
     double? candidate;
     for (final SetEntry set in sets) {
       final double rm = set.oneRepMax;

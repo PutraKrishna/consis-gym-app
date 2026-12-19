@@ -324,7 +324,7 @@ class _WeeklyHero extends StatelessWidget {
             sessions: data.weekly.sessions,
             sets: data.weekly.sets,
             prs: data.weekly.prs,
-            daily: data.weekly.dailyVolume,
+            daily: data.weekly.elapsedDailyVolume,
           );
 
     return GradientCard(

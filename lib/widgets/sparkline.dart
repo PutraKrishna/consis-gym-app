@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_colors.dart';
 import '../core/dimens.dart';
 
-/// Seven-day volume sparkline with a soft white glow.
+/// Daily volume sparkline with a soft white glow, one point per value.
 class Sparkline extends StatelessWidget {
   const Sparkline({
     super.key,
@@ -70,9 +70,10 @@ class _SparklinePainter extends CustomPainter {
     final double step = values.length == 1
         ? size.width
         : size.width / (values.length - 1);
+    final double firstX = values.length == 1 ? size.width / 2 : 0;
     final Path path = Path();
     for (int i = 0; i < values.length; i++) {
-      final double x = i * step;
+      final double x = values.length == 1 ? firstX : i * step;
       final double y =
           size.height - padding - (values[i] / maxValue) * usableHeight;
       if (i == 0) {
@@ -100,7 +101,7 @@ class _SparklinePainter extends CustomPainter {
     canvas.drawPath(path, stroke);
 
     final Offset last = Offset(
-      (values.length - 1) * step,
+      values.length == 1 ? firstX : (values.length - 1) * step,
       size.height -
           padding -
           (values.last / maxValue) * usableHeight,

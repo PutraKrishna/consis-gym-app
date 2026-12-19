@@ -30,6 +30,7 @@ class WeeklyStats {
     required this.prs,
     required this.dailyVolume,
     required this.weekStart,
+    this.elapsedDays = 7,
   });
 
   final double volume;
@@ -41,6 +42,17 @@ class WeeklyStats {
   /// Seven values, Monday → Sunday, of the current week.
   final List<double> dailyVolume;
   final DateTime weekStart;
+
+  /// Number of days of the current week that have occurred, 1 (Monday) .. 7.
+  final int elapsedDays;
+
+  /// Daily volume from Monday through today only; future days are omitted.
+  List<double> get elapsedDailyVolume {
+    final int days = elapsedDays < 1
+        ? 1
+        : (elapsedDays > dailyVolume.length ? dailyVolume.length : elapsedDays);
+    return List<double>.unmodifiable(dailyVolume.take(days));
+  }
 
   /// Null when there is no previous-week volume to compare against.
   double? get deltaPercent {
@@ -93,6 +105,7 @@ WeeklyStats computeWeeklyStats(
     prs: prCount,
     dailyVolume: List<double>.unmodifiable(daily),
     weekStart: weekStart,
+    elapsedDays: reference.difference(weekStart).inDays + 1,
   );
 }
 

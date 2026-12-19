@@ -62,6 +62,32 @@ void main() {
       expect(stats.dailyVolume.length, 7);
       expect(stats.dailyVolume.first, 1000);
       expect(stats.dailyVolume[1], 500);
+      expect(stats.elapsedDays, 3);
+      expect(stats.elapsedDailyVolume, <double>[1000, 500, 0]);
+    });
+
+    test('sparkline hanya memakai hari yang sudah terjadi', () {
+      final DateTime sunday = DateTime(2026, 12, 13);
+      final WeeklyStats stats = computeWeeklyStats(
+        <StatSession>[
+          StatSession(
+            date: DateTime(2026, 12, 13),
+            sets: const <SetEntry>[
+              SetEntry(setIndex: 1, weightKg: 100, reps: 5),
+            ],
+          ),
+        ],
+        now: sunday,
+      );
+      expect(stats.elapsedDays, 7);
+      expect(stats.elapsedDailyVolume, <double>[0, 0, 0, 0, 0, 0, 500]);
+
+      final WeeklyStats monday = computeWeeklyStats(
+        const <StatSession>[],
+        now: DateTime(2026, 12, 7),
+      );
+      expect(monday.elapsedDays, 1);
+      expect(monday.elapsedDailyVolume, <double>[0]);
     });
 
     test('tanpa sesi minggu lalu delta null dan empty true', () {

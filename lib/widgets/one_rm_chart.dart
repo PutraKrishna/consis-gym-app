@@ -42,12 +42,34 @@ class OneRmChart extends StatelessWidget {
       if (point.oneRepMax < minValue) minValue = point.oneRepMax;
       if (point.oneRepMax > maxValue) maxValue = point.oneRepMax;
     }
-    double yMin = ((minValue - 5) / 10).floorToDouble() * 10;
-    double yMax = ((maxValue + 5) / 10).ceilToDouble() * 10;
-    if (yMax - yMin < 20) {
-      yMax = yMin + 20;
+    final double spread = maxValue - minValue;
+    final double pad = spread * 0.12 > 1 ? spread * 0.12 : 1;
+    final double rawMin = minValue - pad;
+    final double rawMax = maxValue + pad;
+    const List<double> steps = <double>[
+      1,
+      2,
+      5,
+      10,
+      20,
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      1000,
+    ];
+    double step = steps.last;
+    for (final double candidate in steps) {
+      if ((rawMax - rawMin) / candidate <= 3) {
+        step = candidate;
+        break;
+      }
     }
-    final double interval = ((yMax - yMin) / 3).ceilToDouble();
+    final double yMin = (rawMin / step).floorToDouble() * step;
+    final double yMax = (rawMax / step).ceilToDouble() * step;
+    final double interval = step;
 
     final List<FlSpot> spots = <FlSpot>[
       for (int i = 0; i < points.length; i++)
@@ -63,7 +85,7 @@ class OneRmChart extends StatelessWidget {
         height: height,
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            const double left = 42;
+            const double left = 60;
             const double bottom = 24;
             const double top = 10;
             const double right = 12;
@@ -110,7 +132,9 @@ class OneRmChart extends StatelessWidget {
                               return SideTitleWidget(
                                 meta: meta,
                                 child: Text(
-                                  '${value.toInt()} kg',
+                                  '${value.round()} kg',
+                                  maxLines: 1,
+                                  softWrap: false,
                                   style: context.type.caption.copyWith(
                                     fontSize: 11,
                                   ),
@@ -131,8 +155,13 @@ class OneRmChart extends StatelessWidget {
                               }
                               return SideTitleWidget(
                                 meta: meta,
+                                fitInside: SideTitleFitInsideData.fromTitleMeta(
+                                  meta,
+                                ),
                                 child: Text(
                                   Formatters.dateShort(points[index].date),
+                                  maxLines: 1,
+                                  softWrap: false,
                                   style: context.type.caption.copyWith(
                                     fontSize: 11,
                                   ),

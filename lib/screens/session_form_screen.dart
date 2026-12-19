@@ -91,9 +91,11 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
 
     final Exercise? exercise = _exercise;
     if (exercise?.id != null) {
-      _bestBefore = await sessions.bestExcluding(
-        exercise!.id!,
-        widget.session?.id,
+      _bestBefore = await sessions.bestBeforeSession(
+        exerciseId: exercise!.id!,
+        date: _date,
+        createdAt: widget.session?.createdAt,
+        excludeSessionId: widget.session?.id,
       );
     }
 
@@ -152,6 +154,23 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
     super.dispose();
   }
 
+  Future<void> _refreshBestBefore() async {
+    final int? exerciseId = _exercise?.id;
+    if (exerciseId == null) {
+      if (mounted) setState(() => _bestBefore = null);
+      return;
+    }
+    final double? best = await context.read<SessionController>()
+        .bestBeforeSession(
+          exerciseId: exerciseId,
+          date: _date,
+          createdAt: widget.session?.createdAt,
+          excludeSessionId: widget.session?.id,
+        );
+    if (!mounted) return;
+    setState(() => _bestBefore = best);
+  }
+
   Future<void> _pickDate() async {
     final DateTime now = DateTime.now();
     final DateTime? picked = await showDatePicker(
@@ -166,6 +185,7 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
       _date = picked;
       _dirty = true;
     });
+    await _refreshBestBefore();
   }
 
   Future<void> _pickExercise() async {
@@ -267,15 +287,21 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
       }
       _dirty = true;
     });
-    _bestBefore = await context.read<SessionController>().bestExcluding(
-      picked.id!,
-      widget.session?.id,
+    _bestBefore = await context.read<SessionController>().bestBeforeSession(
+      exerciseId: picked.id!,
+      date: _date,
+      createdAt: widget.session?.createdAt,
+      excludeSessionId: widget.session?.id,
     );
     if (!mounted) return;
     if (_drafts.isEmpty) {
       await _prefillFromLatest(picked);
       if (!mounted) return;
-      setState(() {});
+      setState(() {
+        if (_drafts.isEmpty) {
+          _drafts.add(_SetDraft(onChanged: _markDirty));
+        }
+      });
     }
   }
 
