@@ -11,6 +11,17 @@ tanpa internet.
 Aplikasi dibangun untuk UAS Mobile dengan 7 layar, data persisten, CRUD lengkap,
 grafik 1RM, PR, profil, dan bonus timer istirahat.
 
+## Identitas
+
+| Item | Keterangan |
+|---|---|
+| Nama lengkap | I Made Putra Krishna |
+| NIM | 2401020040 |
+| Kelas / Program Studi | IF Pagi 2 / Teknik Informatika |
+| Mata kuliah | Pemrograman Mobile |
+| Dosen pengampu | Ida Bagus Kresna Sudiatmika |
+| Judul aplikasi | Consis — Latih. Catat. Konsisten. |
+
 ## Fitur
 
 - **Beranda** — volume minggu ini + delta, sparkline volume harian sampai
@@ -46,7 +57,22 @@ grafik 1RM, PR, profil, dan bonus timer istirahat.
 
 ## Tangkapan layar
 
-Ambil dari HP saat demo; lihat [DEMO.md](DEMO.md) untuk alur presentasi.
+Semua screenshot diambil langsung dari aplikasi di perangkat Android
+(1080×2400) dengan data demo.
+
+| Beranda | Konsistensi & PR |
+|---|---|
+| <img src="docs/screenshots/01-beranda.png" width="320" alt="Beranda Consis"> | <img src="docs/screenshots/02-konsistensi-heatmap.png" width="320" alt="Konsistensi dan PR terbaru"> |
+| **Gerakan** | **Form Gerakan** |
+| <img src="docs/screenshots/03-gerakan.png" width="320" alt="Daftar gerakan"> | <img src="docs/screenshots/04-form-gerakan.png" width="320" alt="Form tambah gerakan"> |
+| **Form Sesi** | **Riwayat & Grafik 1RM** |
+| <img src="docs/screenshots/05-form-sesi.png" width="320" alt="Form catat sesi dengan 1RM inline"> | <img src="docs/screenshots/06-riwayat-chart.png" width="320" alt="Riwayat dengan grafik 1RM"> |
+| **Data 1RM** | **Timer Istirahat** |
+| <img src="docs/screenshots/07-riwayat-data.png" width="320" alt="Tabel data 1RM"> | <img src="docs/screenshots/08-timer.png" width="320" alt="Timer istirahat berjalan dengan glow"> |
+| **Profil** | **Tema Terang** |
+| <img src="docs/screenshots/09-profil.png" width="320" alt="Layar profil"> | <img src="docs/screenshots/10-tema-terang.png" width="320" alt="Beranda mode terang"> |
+
+Lihat [DEMO.md](DEMO.md) untuk alur presentasi.
 
 ## Stack
 
@@ -62,12 +88,14 @@ Ambil dari HP saat demo; lihat [DEMO.md](DEMO.md) untuk alur presentasi.
 | Profil | `image_picker` (galeri) + `path_provider`, metadata di `shared_preferences` |
 | Test | `flutter_test`, `sqflite_common_ffi` untuk test DB |
 
-## Menjalankan
+## Cara menjalankan
 
 Prasyarat: Flutter stable, Android SDK, dan perangkat/emulator Android
 (`sqflite` tidak berjalan di web).
 
 ```bash
+git clone https://github.com/PutraKrishna/consis-gym-app.git
+cd consis-gym-app
 flutter pub get
 flutter run                 # pilih perangkat Android
 flutter build apk --release # APK: build/app/outputs/flutter-apk/
