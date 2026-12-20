@@ -36,6 +36,12 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    lint {
+        // AGP 9.3.1 lint crashes in image_picker_android on JDK 17;
+        // Dart/Flutter checks still run via flutter analyze.
+        checkReleaseBuilds = false
+    }
 }
 
 kotlin {
